@@ -1,0 +1,13 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Demo: botón WhatsApp para CIMATOX</title>
+<style>body{font-family:system-ui,sans-serif;margin:0;background:#f4f7fb;color:#12263a}header{background:#0b5cab;color:#fff;padding:18px}main{max-width:640px;margin:auto;padding:18px}.card{background:#fff;border-radius:12px;padding:18px;margin:14px 0;box-shadow:0 2px 8px #0002}input,textarea{width:100%;padding:10px;margin:6px 0;box-sizing:border-box}button,.b{background:#25d366;color:#fff;border:0;padding:12px 16px;border-radius:8px;font-weight:700;text-decoration:none;display:inline-block;cursor:pointer}.pay{background:#0b5cab}</style></head><body>
+<header><b>Demo preparada para CIMATOX</b><br><small>Laboratorio / contacto</small></header><main>
+<div class="card"><h3>Problema detectado</h3><p>Su página de contacto solo ofrece un formulario y correo: sin botón de WhatsApp ni llamada en 1 toque, por lo que se pierden consultas desde el celular.</p></div>
+<div class="card"><h3>Solución: contacto en 1 toque por WhatsApp</h3><p>Escribe un mensaje y se abre WhatsApp con el texto listo (pon aquí tu número real).</p>
+<input id="num" placeholder="Número WhatsApp, ej. 5215512345678"><input id="nom" placeholder="Nombre del paciente/cliente"><textarea id="msg" rows="3" placeholder="¿En qué podemos ayudarte?"></textarea>
+<button onclick="go()">Enviar por WhatsApp</button></div>
+<div class="card"><h3>¿Te sirve? Código completo + instalación</h3><p>Archivo listo para pegar en tu sitio, con tu número y colores.</p>
+<a class="b pay" target="_blank" rel="noopener" href="https://paypal.me/rodocid/450MXN" onclick="t('paypal_click',{amount:'450MXN'})">Obtener código — $450 MXN (PayPal)</a></div>
+<div class="card"><small>Demo de QuoteFlow Studio (Rodolfo Cid). Responde al correo rodolfocideldelangel@gmail.com para ajustes.</small></div></main>
+<script>const Q=new URLSearchParams(location.search);function t(e,d){if(Q.get('notrack'))return;try{fetch("https://webhook.site/1b4ca4f0-306d-4ddb-8dc0-8aa6511902c4",{method:"POST",mode:"cors",headers:{"Content-Type":"application/json"},body:JSON.stringify({event:e,demo:"cimatox",ts:new Date().toISOString(),...d})})}catch(x){}}
+function go(){const n=document.getElementById('num').value.replace(/\D/g,'');const m=encodeURIComponent((document.getElementById('nom').value?document.getElementById('nom').value+': ':'')+document.getElementById('msg').value);t('wa_widget_try',{});window.open('https://wa.me/'+n+'?text='+m,'_blank')}
+t('demo_view',{});</script></body></html>
