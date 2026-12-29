@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuoteFlow Studio — Instant Client Quotes, WhatsApp Lead Kit & 24h Mobile Web</title>
+  <meta name="description" content="Free instant PDF quote & PayPal deposit link builder, serverless WhatsApp lead capture kit ($15 one-time), and 24-hour mobile website upgrades ($25)." />
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand-mark">
+        <span class="brand-square">QF</span>
+        <span>QuoteFlow Studio</span>
+      </a>
+      <nav class="nav-group">
+        <a href="#studio" class="nav-link nav-hide-mobile" data-i18n="nav_tool">Free Quote Tool</a>
+        <a href="#pro-kit" class="nav-link" data-i18n="nav_kit">Pro Kit ($15)</a>
+        <a href="#express-web" class="nav-link" data-i18n="nav_web">24h Web Redesign ($25)</a>
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" id="lang-en" class="lang-btn active" onclick="setLanguage('en')">EN</button>
+          <button type="button" id="lang-es" class="lang-btn" onclick="setLanguage('es')">ES</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-header">
+          <p class="eyebrow" data-i18n="eyebrow">Instant Client Quotes • PayPal Deposit Links • WhatsApp Conversion</p>
+          <h1 data-i18n="h1">Close local & freelance deals faster—with zero monthly SaaS fees.</h1>
+          <p class="hero-sub" data-i18n="hero_sub">Use our free live Quote & WhatsApp Widget Studio below, download the full Whitelabel Pro Kit ($15 one-time), or order an express 24-hour mobile website upgrade ($25).</p>
+          <div class="hero-ctas">
+            <a href="#pro-kit" class="btn btn-primary" data-i18n="cta_pro">Get Whitelabel Pro Kit — $15 USD</a>
+            <a href="#express-web" class="btn btn-outline" data-i18n="cta_service">24h Website Upgrade — $25 USD</a>
+          </div>
+        </div>
+
+        <!-- Live Free Tool -->
+        <div id="studio" class="studio-shell">
+          <div class="studio-tabs">
+            <button type="button" class="tab-trigger active" data-tab="pane-quote" onclick="switchTab('pane-quote')" data-i18n="tab_quote">1. Instant PDF Quote & Deposit Link Builder</button>
+            <button type="button" class="tab-trigger" data-tab="pane-widget" onclick="switchTab('pane-widget')" data-i18n="tab_widget">2. WhatsApp Lead Widget Generator</button>
+          </div>
+
+          <!-- Pane 1: Quote PDF & PayPal Deposit Link Generator -->
+          <div id="pane-quote" class="studio-pane active">
+            <div class="editor-col">
+              <div class="field-grid">
+                <div class="field">
+                  <label for="q-biz" data-i18n="lbl_your_biz">Your Business / Freelancer Name</label>
+                  <input id="q-biz" type="text" value="Apex Digital & Web" />
+                </div>
+                <div class="field">
+                  <label for="q-client" data-i18n="lbl_client">Client Name</label>
+                  <input id="q-client" type="text" value="Clínica Dental San Ángel" />
+                </div>
+              </div>
+
+              <div class="field-grid-3">
+                <div class="field">
+                  <label for="q-currency" data-i18n="lbl_currency">Currency</label>
+                  <select id="q-currency">
+                    <option value="USD">USD ($)</option>
+                    <option value="MXN">MXN ($)</option>
+                    <option value="EUR">EUR (€)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="q-tax" data-i18n="lbl_tax">Tax (%)</label>
+                  <input id="q-tax" type="number" min="0" max="50" value="0" />
+                </div>
+                <div class="field">
+                  <label for="q-dep" data-i18n="lbl_deposit">Deposit Due (%)</label>
+                  <input id="q-dep" type="number" min="1" max="100" value="50" />
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="q-paylink" data-i18n="lbl_paypal">Your PayPal.me or Payment Link</label>
+                <input id="q-paylink" type="url" value="https://paypal.me/yourname" placeholder="https://paypal.me/yourhandle" />
+              </div>
+
+              <div class="field">
+                <label data-i18n="lbl_items">Services / Line Items</label>
+                <div id="line-items-holder"></div>
+                <button type="button" class="btn btn-outline" style="padding:7px 13px;font-size:0.84rem" onclick="addQuoteItem()" data-i18n="btn_add_item">+ Add Line Item</button>
+              </div>
+
+              <div class="hero-ctas" style="margin-top:16px">
+                <button type="button" class="btn btn-primary" onclick="window.print()" data-i18n="btn_print_pdf">Download / Print PDF Quote</button>
+                <button type="button" id="btn-copy-wa" class="btn btn-outline" onclick="copyWhatsAppQuote()" data-i18n="btn_copy_wa">Copy WhatsApp Closing Message</button>
+              </div>
+            </div>
+
+            <div class="quote-sheet" id="quote-live-sheet"></div>
+          </div>
+
+          <!-- Pane 2: Serverless WhatsApp Widget Generator -->
+          <div id="pane-widget" class="studio-pane">
+            <div class="editor-col">
+              <div class="field">
+                <label for="w-name">Business Name</label>
+                <input id="w-name" type="text" value="Clínica Dental / Express Repair" />
+              </div>
+              <div class="field">
+                <label for="w-phone">WhatsApp Phone (Country code + number, digits only)</label>
+                <input id="w-phone" type="text" value="5215512345678" />
+              </div>
+              <div class="field">
+                <label for="w-label">Floating Button Label</label>
+                <input id="w-label" type="text" value="Book Appointment / Cotizar" />
+              </div>
+              <div class="field">
+                <label for="w-greet">Pre-filled Customer Message</label>
+                <input id="w-greet" type="text" value="Hi! I'd like to request availability and pricing." />
+              </div>
+              <button type="button" class="btn btn-primary" onclick="copyWidgetCode()">Copy Free HTML Button Snippet</button>
+            </div>
+            <div>
+              <p style="margin-top:0;font-size:0.88rem;font-weight:700;color:var(--ink-secondary)">Copy & paste before &lt;/body&gt; on any website:</p>
+              <pre class="code-box" id="widget-code-out"></pre>
+              <p style="font-size:0.84rem;color:var(--ink-secondary)">Need a multi-service interactive drawer + automatic JSON webhook lead logging + 6 full landing page templates? Grab the <strong>Whitelabel Pro Kit ($15)</strong> below.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIA B: DIGITAL PRO KIT ($15 USD / $290 MXN) -->
+    <section id="pro-kit" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">VÍA B • INSTANT DIGITAL DOWNLOAD (.ZIP)</p>
+          <h2 data-i18n="pro_sec_title">QuoteFlow & Local Lead Conversion Pro Kit</h2>
+          <p style="color:var(--ink-secondary);margin:0" data-i18n="pro_sec_sub">Stop paying $29/month for quote tools and WhatsApp widgets. Own the complete offline/online source code + 6 client-ready local business landing templates.</p>
+        </div>
+
+        <div class="offer-split">
+          <div class="offer-card featured">
+            <div style="font-family:var(--font-mono);font-size:0.78rem;font-weight:600;color:var(--brand)">COMMERCIAL WHITELABEL LICENSE • ONE-TIME PAYMENT</div>
+            <div class="price-tag">
+              <span class="price-amount">$15 USD</span>
+              <span class="price-alt">/ $290 MXN</span>
+            </div>
+            <ul class="check-list">
+              <li><strong>Whitelabel Quote & Deposit PDF App</strong> — 0% watermarks, offline-ready HTML/JS, automatic 50% PayPal deposit link calculator & WhatsApp closing script.</li>
+              <li><strong>Interactive Multi-Service WhatsApp Drawer (`quoteflow-widget.js`)</strong> — Drop-in 1-line script for WordPress, Shopify, Webflow & HTML with optional webhook JSON lead capture.</li>
+              <li><strong>6 High-Converting Local Business Landing Templates</strong> — Dental/Medical, HVAC/Plumbing Contractor, Law/Tax Firm, Auto Repair, Restaurant Direct Ordering & Consultant (resell to clients for $200–$500 each).</li>
+              <li><strong>Python Local Lead Auditor CLI (`audit_local_site.py`)</strong> — Zero-dependency script that scans prospect websites for broken SSL, missing mobile viewports, and missing WhatsApp CTAs.</li>
+            </ul>
+            <div class="pay-grid">
+              <a href="https://paypal.me/rodocid/15USD" target="_blank" rel="noopener" class="btn btn-primary" onclick="trackPayPal('via_b_pro_kit','15USD')" data-i18n="btn_pay_15usd">Buy Pro Kit — $15 USD (PayPal)</a>
+              <a href="https://paypal.me/rodocid/290MXN" target="_blank" rel="noopener" class="btn btn-outline" onclick="trackPayPal('via_b_pro_kit','290MXN')" data-i18n="btn_pay_290mxn">Pagar en Pesos — $290 MXN (PayPal)</a>
+            </div>
+            <div style="font-size:0.8rem;color:var(--ink-muted)">Secure 1-click checkout via PayPal.me/rodocid. Instant `.zip` unlock immediately after payment.</div>
+          </div>
+
+          <form class="claim-box" onsubmit="handleProClaim(event)">
+            <h3 style="margin:0 0 8px;font-size:1.08rem" data-i18n="claim_title">Already Completed PayPal Checkout? Instant Download:</h3>
+            <p style="margin:0 0 14px;font-size:0.88rem;color:var(--ink-secondary)" data-i18n="claim_desc">Paste your PayPal Transaction / Receipt ID and email below to unlock your Pro Kit (.zip) immediately.</p>
+            <div class="field">
+              <label for="claim-tx">PayPal Transaction / Receipt ID</label>
+              <input id="claim-tx" type="text" required placeholder="e.g. 7AB29481XC920184K" />
+            </div>
+            <div class="field">
+              <label for="claim-email">Email for Updates & Backup Copy</label>
+              <input id="claim-email" type="email" required placeholder="you@company.com" />
+            </div>
+            <button type="submit" class="btn btn-cobalt" style="width:100%" data-i18n="btn_claim">Verify Receipt & Download Pro Kit (.zip)</button>
+            <div id="claim-status" class="status-banner"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIA A: EXPRESS 24H MOBILE WEBSITE & WHATSAPP UPGRADE ($25 USD / $450 MXN) -->
+    <section id="express-web" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">VÍA A • DONE-FOR-YOU SERVICE • PREVIEW FIRST</p>
+          <h2 data-i18n="web_sec_title">Done-For-You 24h Mobile Website & WhatsApp Booking Upgrade</h2>
+          <p style="color:var(--ink-secondary);margin:0" data-i18n="web_sec_sub">Have an outdated, slow, or non-HTTPS business site? We build a fast mobile-first landing page with 1-tap WhatsApp booking first—pay $25 USD ($450 MXN) only to claim the full code & domain setup.</p>
+        </div>
+
+        <div class="offer-split">
+          <div class="offer-card">
+            <div style="font-family:var(--font-mono);font-size:0.78rem;font-weight:600;color:var(--cobalt)">EXPRESS TURNKEY DELIVERY • ZERO RISK</div>
+            <div class="price-tag">
+              <span class="price-amount">$25 USD</span>
+              <span class="price-alt">/ $450 MXN</span>
+            </div>
+            <ul class="check-list">
+              <li><strong>Custom Mobile-First Landing Page</strong> tailored with your real services, phone number, address, hours, and brand colors.</li>
+              <li><strong>1-Tap WhatsApp & Call Conversion Funnel</strong> so mobile visitors book appointments or request quotes in 15 seconds.</li>
+              <li><strong>Free HTTPS Hosting Setup + Full Source Files</strong> (connects to your existing domain with $0/mo hosting via GitHub/Cloudflare Pages).</li>
+              <li><strong>Pay Only When You Love Your Live Preview</strong> — if we already sent you a `/demos/` preview link, activate full delivery below in one click:</li>
+            </ul>
+            <div class="pay-grid">
+              <a href="https://paypal.me/rodocid/25USD" target="_blank" rel="noopener" class="btn btn-cobalt" onclick="trackPayPal('via_a_custom_site','25USD')" data-i18n="btn_pay_25usd">Activate Custom Site — $25 USD (PayPal)</a>
+              <a href="https://paypal.me/rodocid/450MXN" target="_blank" rel="noopener" class="btn btn-outline" onclick="trackPayPal('via_a_custom_site','450MXN')" data-i18n="btn_pay_450mxn">Activar Sitio Completo — $450 MXN (PayPal)</a>
+            </div>
+          </div>
+
+          <form class="claim-box" onsubmit="handleDemoRequest(event)">
+            <h3 style="margin:0 0 10px;font-size:1.08rem" data-i18n="req_demo_title">Request Your Custom Live Preview (Free, Zero Obligation)</h3>
+            <div class="field">
+              <label for="req-biz">Business Name / Nombre del Negocio</label>
+              <input id="req-biz" type="text" required placeholder="e.g. Dental Care Monterrey / Miller Plumbing" />
+            </div>
+            <div class="field">
+              <label for="req-url">Current Website or Google Maps Link (Optional)</label>
+              <input id="req-url" type="text" placeholder="http://your-current-site.com" />
+            </div>
+            <div class="field">
+              <label for="req-contact">Your WhatsApp or Email (To send your preview link &amp; files)</label>
+              <input id="req-contact" type="text" required placeholder="+52 55... / owner@business.com" />
+            </div>
+            <div class="field">
+              <label for="req-notes">Notes or PayPal Receipt ID (if already paid $25 / $450 MXN)</label>
+              <input id="req-notes" type="text" placeholder="Services to highlight or PayPal Receipt ID" />
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%" data-i18n="btn_req_demo">Request Free Live Demo →</button>
+            <div id="req-status" class="status-banner"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px">
+      <div><strong>QuoteFlow Studio</strong> — Fast conversion utilities &amp; express mobile web upgrades.</div>
+      <div>Payments processed via <a href="https://paypal.me/rodocid" target="_blank" rel="noopener" style="color:var(--ink)">PayPal.me/rodocid</a></div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
