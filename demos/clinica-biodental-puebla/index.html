@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clínica Dental Biodental — Urgencias 24 Horas | Heroica Puebla de Zaragoza, Pue.</title>
+  <meta name="description" content="Clínica Dental Biodental — Urgencias 24 Horas in Heroica Puebla de Zaragoza, Pue.. Calificación 5.0★ con más de 200 reseñas en Unidad Satélite Magisterial. Selecciona tu síntoma abajo para atención prioritaria inmediata por WhatsApp o llamada." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
+  <style>
+    :root {
+      --bg: #FAF9F6;
+      --surface: #FFFFFF;
+      --ink: #141517;
+      --muted: #52565E;
+      --line: #E5E2DC;
+      --accent: #0B4F6C;
+      --emerald: #0F5132;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: 'Plus Jakarta Sans', system-ui, sans-serif; line-height: 1.6; }
+    .owner-bar {
+      background: #141517; color: #F8FAFC; padding: 11px 18px; font-size: 13px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .owner-bar-badges { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #A7F3D0; }
+    .owner-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .pay-pill {
+      background: #10B981; color: #06281E; font-weight: 800; text-decoration: none;
+      padding: 7px 14px; border-radius: 7px; font-size: 12.5px;
+    }
+    .ask-pill {
+      background: transparent; color: #E2E8F0; border: 1px solid #475569;
+      padding: 6px 12px; border-radius: 7px; font-size: 12px; text-decoration: none;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    header { padding: 20px 0; border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+    .brand-title { font-weight: 800; font-size: 1.12rem; letter-spacing: -0.02em; }
+    .meta-line { font-size: 0.84rem; color: var(--muted); }
+    .hero { padding: 48px 0 36px; display: grid; grid-template-columns: 1.2fr 0.9fr; gap: 34px; align-items: start; }
+    @media (max-width: 860px) { .hero { grid-template-columns: 1fr; padding: 30px 0; } }
+    h1 { font-size: clamp(1.9rem, 3.8vw, 2.85rem); line-height: 1.13; letter-spacing: -0.03em; margin: 0 0 14px; font-weight: 800; }
+    .sub { font-size: 1.06rem; color: var(--muted); margin: 0 0 22px; }
+    .info-strip { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; font-size: 0.9rem; }
+    .tool-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 24px; box-shadow: 0 14px 34px rgba(20,21,23,0.07); }
+    .tool-card h3 { margin: 0 0 6px; font-size: 1.15rem; }
+    .tool-note { margin: 0 0 14px; font-size: 0.86rem; color: var(--muted); }
+    label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--muted); margin: 10px 0 4px; }
+    input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid #CFCBC4; border-radius: 8px; font: inherit; font-size: 0.92rem; }
+    .est-box { background: #F3F2EE; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin: 12px 0; font-size: 0.9rem; }
+    .cta-btn {
+      display: inline-flex; justify-content: center; align-items: center;
+      background: var(--accent); color: #fff; text-decoration: none; border: none;
+      padding: 12px 18px; border-radius: 9px; font-weight: 700; font-size: 0.95rem; cursor: pointer;
+    }
+    .sec-btn {
+      display: inline-flex; justify-content: center; align-items: center; margin-top: 8px;
+      background: #EFECE6; color: var(--ink); text-decoration: none;
+      padding: 10px 16px; border-radius: 9px; font-weight: 700; font-size: 0.9rem;
+    }
+    .full { width: 100%; }
+    .svc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; padding: 20px 0 48px; }
+    .svc-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
+    .svc-card h3 { margin: 0 0 8px; font-size: 1.05rem; }
+    .svc-card p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+    .owner-checkout {
+      background: var(--surface); border: 2px solid var(--accent); border-radius: 16px;
+      padding: 28px; margin: 12px 0 56px; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 24px;
+    }
+    @media (max-width: 860px) { .owner-checkout { grid-template-columns: 1fr; } }
+    .ok-msg { display: none; margin-top: 10px; padding: 10px 12px; background: #E6F4EA; color: #0F5132; border-radius: 8px; font-weight: 600; font-size: 0.88rem; }
+  </style>
+</head>
+<body>
+  <div class="owner-bar">
+    <div>
+      <strong style="margin-right:10px">DEMO VIVA CREADA PARA CLÍNICA DENTAL BIODENTAL — URGENCIAS 24 HORAS</strong>
+      <span class="owner-bar-badges">✓ Meta Descripción SEO Local Corregida • ✓ Triage Interactivo de Urgencias Dentales 24h a WhatsApp</span>
+    </div>
+    <div class="owner-actions">
+      <a href="https://paypal.me/rodocid/450MXN" target="_blank" rel="noopener" class="pay-pill" onclick="trackEvent('paypal_click',{amount:'$450 MXN'})">Activar sitio completo + HTTPS por $450 MXN (PayPal) →</a>
+      <a href="#owner-activate" class="ask-pill">Dudas / Enviar Dominio</a>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="brand-title">Clínica Dental Biodental — Urgencias 24 Horas</div>
+        <div class="meta-line">Av. del Maestro 1428, Unidad Satélite Magisterial, Puebla, Pue.</div>
+      </div>
+      <div>
+        <a href="tel:+522222937075" class="cta-btn">(222) 293-7075 / (222) 846-1291</a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <h1>Urgencias Dentales 24 Horas y Especialidades Odontológicas en Puebla.</h1>
+        <p class="sub">Calificación 5.0★ con más de 200 reseñas en Unidad Satélite Magisterial. Selecciona tu síntoma abajo para atención prioritaria inmediata por WhatsApp o llamada.</p>
+        <div class="info-strip">
+          <div><strong>Ubicación:</strong> Av. del Maestro 1428, Unidad Satélite Magisterial, Puebla, Pue.</div>
+          <div style="margin-top:4px"><strong>Horario:</strong> Abierto 24 Horas (Lunes a Domingo — Atención de Urgencias)</div>
+          <div style="margin-top:4px"><strong>Teléfono Directo:</strong> (222) 293-7075 / (222) 846-1291</div>
+        </div>
+      </div>
+      <div>
+        
+        <div class="tool-card">
+          <h3>Triage Rápido de Urgencia / Cita 24h</h3>
+          <p class="tool-note">Indica tu motivo de consulta para preparar el consultorio antes de tu llegada.</p>
+          <label>Motivo Principal</label>
+          <select id="dent-sym">
+            <option>Urgencia: Dolor agudo o inflamación (Atención 24h)</option>
+            <option>Fractura dental, corona caída o sangrado</option>
+            <option>Limpieza, resina o valoración general</option>
+            <option>Implantes dentales u Ortodoncia</option>
+          </select>
+          <label>Tu Nombre</label>
+          <input type="text" id="dent-name" placeholder="Ej. Laura Méndez" />
+          <button type="button" class="cta-btn full" style="margin-top:10px" onclick="sendDentEs()">Agendar en 1 Clic por WhatsApp 24h →</button>
+          <a href="tel:+522222937075" class="sec-btn full">Llamar Urgencias: (222) 293-7075 / (222) 846-1291</a>
+        </div>
+        <script>
+          function sendDentEs() {
+            const sym = document.getElementById('dent-sym').value;
+            const nm = document.getElementById('dent-name').value || 'Paciente';
+            trackEvent('demo_widget_interact', { widget: 'dental_triage_es' });
+            const msg = 'Hola Clínica Dental Biodental, soy ' + nm + '. Solicito atención para: ' + sym;
+            window.open('https://wa.me/522222937075?text=' + encodeURIComponent(msg), '_blank');
+          }
+        </script>
+        
+      </div>
+    </section>
+
+    <section class="svc-grid">
+      <div class="svc-card"><h3>Urgencias Dentales 24/7</h3><p>Alivio inmediato de dolor agudo, infecciones, abscesos, fracturas dentales y extracciones urgentes.</p></div><div class="svc-card"><h3>Rehabilitación e Implantes</h3><p>Coronas estéticas, prótesis, endodoncia sin dolor y restauración funcional completa.</p></div><div class="svc-card"><h3>Odontología Familiar y Ortodoncia</h3><p>Limpieza ultrasónica, resinas estéticas, brackets y prevención para niños y adultos.</p></div>
+    </section>
+
+    <section id="owner-activate" class="owner-checkout">
+      <div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;color:var(--accent)">ENTREGA LLAVE EN MANO • CERO MENSUALIDADES</div>
+        <h2 style="margin:6px 0 10px;font-size:1.45rem">¿Eres el titular de Clínica Dental Biodental — Urgencias 24 Horas? Activa esta versión hoy mismo</h2>
+        <p style="margin:0 0 18px;color:var(--muted);font-size:0.95rem">Construimos esta versión rápida y segura para corregir los detalles técnicos detectados en tu sitio actual (✓ Meta Descripción SEO Local Corregida • ✓ Triage Interactivo de Urgencias Dentales 24h a WhatsApp). Por un pago único de $450 MXN (sin mensualidades) te entregamos el código fuente completo y dejamos configurado tu dominio con certificado SSL gratuito.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px">
+          <a href="https://paypal.me/rodocid/450MXN" target="_blank" rel="noopener" class="cta-btn" onclick="trackEvent('paypal_click',{amount:'$450 MXN',pos:'bottom'})">Activar sitio completo + HTTPS por $450 MXN (PayPal) →</a>
+          <a href="https://rodolfocideldelangel-droid.github.io/" target="_blank" rel="noopener" class="sec-btn" style="margin-top:0">Ver Estudio QuoteFlow</a>
+        </div>
+      </div>
+      <form onsubmit="submitOwnerReply(event)">
+        <h3 style="margin:0 0 6px;font-size:1.02rem">Confirmar Pago PayPal o Solicitar Ajuste</h3>
+        <label>Tu Correo o WhatsApp</label>
+        <input type="text" id="ow-contact" required placeholder="correo@tunegocio.com / WhatsApp" />
+        <label>Dominio a conectar / ID Recibo PayPal / Comentario</label>
+        <textarea id="ow-msg" rows="2" required placeholder="Ej. Ya pagué $450 MXN (ID...) o quisiera ajustar un teléfono"></textarea>
+        <button type="submit" class="cta-btn full" style="margin-top:10px">Enviar Instrucciones →</button>
+        <div id="ow-ok" class="ok-msg">✓ Recibido. Te enviaremos los archivos completos e instrucciones DNS de inmediato.</div>
+      </form>
+    </section>
+  </div>
+
+  <script>
+    const INBOX = "https://webhook.site/1b4ca4f0-306d-4ddb-8dc0-8aa6511902c4";
+    const PROSPECT = "clinica-biodental-puebla";
+    const NO_TRACK = new URLSearchParams(window.location.search).get("notrack") === "1";
+
+    function trackEvent(eventName, extra) {
+      if (NO_TRACK) return;
+      fetch(INBOX, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          event: eventName,
+          prospect: PROSPECT,
+          referrer: document.referrer || "direct",
+          ts: new Date().toISOString(),
+          ...(extra || {})
+        }),
+        keepalive: true
+      }).catch(() => {});
+    }
+
+    function submitOwnerReply(e) {
+      e.preventDefault();
+      const contact = document.getElementById("ow-contact").value.trim();
+      const msg = document.getElementById("ow-msg").value.trim();
+      fetch(INBOX, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          event: "owner_reply_via_a",
+          prospect: PROSPECT,
+          contact,
+          message: msg,
+          ts: new Date().toISOString()
+        }),
+        keepalive: true
+      }).catch(() => {});
+      document.getElementById("ow-ok").style.display = "block";
+      e.target.reset();
+    }
+
+    document.addEventListener("DOMContentLoaded", () => trackEvent("demo_view", {}));
+  </script>
+</body>
+</html>
