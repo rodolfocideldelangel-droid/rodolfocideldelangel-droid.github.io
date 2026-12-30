@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clínica Dental JPG | Odontología Avanzada y Periodoncia en Guadalajara</title>
+  <meta name="description" content="Clínica Dental JPG en Calle Montemar 1, Guadalajara. Odontología general, periodoncia, radiología 3D y urgencias. Citas al 949 23 41 56 / 639 161 112." />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <style>
+    *, *::before, *::after { box-sizing:border-box; }
+    html, body { margin:0; padding:0; max-width:100%; overflow-x:hidden; background:#FAF9F6; color:#141517; font-family:system-ui,-apple-system,sans-serif; line-height:1.55; }
+    .owner-bar { background:#141517; color:#F8FAFC; padding:12px 16px; font-size:13px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
+    .pay-pill { background:#10B981; color:#06281E; font-weight:800; text-decoration:none; padding:8px 14px; border-radius:8px; font-size:13px; }
+    .wrap { width:100%; max-width:1020px; margin:0 auto; padding:0 16px; }
+    header { padding:18px 0; border-bottom:1px solid #E5E2DC; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; }
+    .hero { padding:34px 0 26px; display:grid; grid-template-columns:1.1fr 0.9fr; gap:24px; align-items:start; }
+    .hero > *, .grid > * { min-width:0; }
+    @media (max-width:780px) { .hero { grid-template-columns:1fr; } .pay-pill { width:100%; text-align:center; } }
+    h1 { font-size:clamp(1.65rem,5vw,2.35rem); line-height:1.16; margin:0 0 12px; }
+    .card { background:#FFF; border:1px solid #E5E2DC; border-radius:14px; padding:20px; box-shadow:0 8px 24px rgba(0,0,0,.05); overflow-wrap:anywhere; }
+    label { display:block; font-size:12.5px; font-weight:700; color:#52565E; margin:10px 0 4px; }
+    input, select, textarea { width:100%; padding:10px 12px; border:1px solid #CFCBC4; border-radius:8px; font:inherit; font-size:15px; }
+    .btn { display:inline-flex; justify-content:center; align-items:center; background:#0F4C5C; color:#FFF; text-decoration:none; border:0; padding:12px 16px; border-radius:9px; font-weight:700; cursor:pointer; text-align:center; }
+    .btn-sec { background:#EFECE6; color:#141517; margin-top:8px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; padding:10px 0 30px; }
+    .est { background:#F3F2EE; border:1px solid #E5E2DC; border-radius:10px; padding:12px; margin:12px 0; font-size:14px; }
+    .ok { display:none; margin-top:10px; padding:10px; background:#E6F4EA; color:#0F5132; border-radius:8px; font-weight:600; font-size:13px; }
+  </style>
+</head>
+<body>
+  <div class="owner-bar">
+    <div><strong>DEMO VIVA PARA CLÍNICA DENTAL JPG • Corregidos enlaces rotos, 404 y WhatsApp directo</strong></div>
+    <a class="pay-pill" href="https://paypal.me/rodocid/20USD" target="_blank" rel="noopener" onclick="trk('paypal_click',{amount:'$20 USD (~19 EUR)',pos:'top'})">Activar Código Limpio — $20 USD (~19 EUR) →</a>
+  </div>
+  <div class="wrap">
+    <header>
+      <div><strong>Clínica Dental JPG</strong><br><small style="color:#52565E">Calle Montemar, 1, 19001 Guadalajara • Tel. 949 23 41 56</small></div>
+      <a class="btn" href="tel:+34949234156">Llamar 949 23 41 56</a>
+    </header>
+    <section class="hero">
+      <div>
+        <h1>Tu Dentista de Confianza y Tecnología Dental Avanzada en Guadalajara.</h1>
+        <p style="color:#52565E">Odontología general, periodoncia, estética y radiología digital. Solicita tu cita en un toque por WhatsApp o teléfono.</p>
+        <div class="card" style="box-shadow:none">
+          <div><strong>Ubicación:</strong> Calle Montemar, 1, 19001 Guadalajara</div>
+          <div style="margin-top:4px"><strong>Contacto directo:</strong> <a href="tel:+34949234156">949 23 41 56</a> / Móvil y WhatsApp: <a href="tel:+34639161112">639 161 112</a></div>
+          <div style="margin-top:4px"><strong>Correo oficial:</strong> <a href="mailto:recepcion@jpgdental.com">recepcion@jpgdental.com</a></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 6px">Pide tu Cita Rápida por WhatsApp</h3>
+        <label>Tratamiento o Consulta</label>
+        <select id="sv" onchange="calc()"><option>Primera Visita / Revisión General</option><option>Urgencia Dental / Dolor</option><option>Periodoncia / Encías</option><option>Odontología Avanzada / Implantes</option><option>Estudio Radiología Dental</option></select>
+        <label>Preferencia de horario</label>
+        <input id="dt" value="Mañana o Tarde" oninput="calc()" />
+        <div class="est" id="est"></div>
+        <button class="btn" style="width:100%" onclick="goCTA()">Pedir Cita por WhatsApp (639 161 112) →</button>
+        <a class="btn btn-sec" style="width:100%" href="tel:+34949234156">Llamar a Recepción: 949 23 41 56</a>
+      </div>
+    </section>
+    <section class="grid">
+      <div class="card"><h3>Odontología General y Avanzada</h3><p style="margin:0;color:#52565E">Tratamientos conservadores, rehabilitación y estética dental personalizada.</p></div>
+      <div class="card"><h3>Periodoncia Especializada</h3><p style="margin:0;color:#52565E">Cuidado integral de encías y prevención con diagnóstico preciso.</p></div>
+      <div class="card"><h3>Radiología y Tecnología Digital</h3><p style="margin:0;color:#52565E">Equipamiento moderno en Calle Montemar 1 para diagnósticos rápidos y seguros.</p></div>
+    </section>
+    <section class="card" style="border:2px solid #0F4C5C;margin-bottom:36px">
+      <h2 style="margin:0 0 8px">¿Equipo de Clínica Dental JPG? Versión corregida lista — $20 USD (~19 €) pago único</h2>
+      <p style="margin:0 0 12px;color:#52565E">En jpgdental.com/contacto/ detectamos varios fallos activos: el enlace 'Equipo' del pie de página apunta a /equipo-jpj-dental/ (con j), aparece 'NFORMACIÓN BÁSICA' sin la I inicial, falta la imagen sticky.png (error 404), el correo recepcion@jpgdental.com no es clicable y falta encabezado H1. Pago único de $20 USD por el código limpio listo para su web.</p>
+      <a class="btn" href="https://paypal.me/rodocid/20USD" target="_blank" rel="noopener" onclick="trk('paypal_click',{amount:'$20 USD (~19 EUR)',pos:'bottom'})">Obtener Código Completo — $20 USD (~19 EUR) (PayPal) →</a>
+      <form onsubmit="rep(event)" style="margin-top:14px">
+        <label>Tu correo o WhatsApp para enviarte el archivo</label><input id="oc" required placeholder="recepcion@jpgdental.com" />
+        <label>ID de recibo PayPal o ajustes deseados</label><textarea id="om" rows="2" required placeholder="ID PayPal o cambios que necesites"></textarea>
+        <button class="btn" style="margin-top:10px" type="submit">Confirmar y Recibir Código →</button>
+        <div id="ok" class="ok">✓ Recibido. También puedes responder directo a rodolfocideldelangel@gmail.com para entrega inmediata.</div>
+      </form>
+    </section>
+  </div>
+  <script>
+    const INBOX="https://webhook.site/58199e81-ba14-4e01-b31b-8f8ef10b3bd5", PROSPECT="clinica-jpg-dental";
+    const NT=new URLSearchParams(location.search).get("notrack")==="1";
+    function trk(ev,ex){if(NT)return;fetch(INBOX,{method:"POST",body:JSON.stringify({event:ev,prospect:PROSPECT,ref:new URLSearchParams(location.search).get("ref")||"direct",ts:new Date().toISOString(),...(ex||{})}),keepalive:true}).catch(()=>{});}
+    function calc(){const s=document.getElementById("sv").value,d=document.getElementById("dt").value;document.getElementById("est").innerHTML="<strong>Solicitud:</strong> "+s+"<br><span style='color:#0F5132;font-size:12px'>✓ "+d+"</span>";return {s,d};}
+    function goCTA(){const r=calc();trk("demo_widget_interact",{widget:"qualifier",...r});window.open("https://wa.me/34639161112?text="+encodeURIComponent("Hola Clínica Dental JPG, quiero pedir cita para "+r.s+" ("+r.d+")."),"_blank");}
+    function rep(e){e.preventDefault();fetch(INBOX,{method:"POST",body:JSON.stringify({event:"owner_reply_via_a",prospect:PROSPECT,contact:document.getElementById("oc").value.trim(),message:document.getElementById("om").value.trim(),ts:new Date().toISOString()}),keepalive:true}).catch(()=>{});document.getElementById("ok").style.display="block";e.target.reset();}
+    calc();
+    if(new URLSearchParams(location.search).get("ref")) trk("demo_view");
+  </script>
+</body>
+</html>

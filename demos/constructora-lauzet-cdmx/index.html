@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Constructora Lauzet, S.A. de C.V. | Obra Civil, Urbanización y Suministro en CDMX</title>
+  <meta name="description" content="Constructora Lauzet en Miguel Hidalgo, CDMX. Ingeniería civil, edificación, urbanización, telecomunicaciones y suministro mayorista." />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <style>
+    *, *::before, *::after { box-sizing:border-box; }
+    html, body { margin:0; padding:0; max-width:100%; overflow-x:hidden; background:#FAF9F6; color:#141517; font-family:system-ui,-apple-system,sans-serif; line-height:1.55; }
+    .owner-bar { background:#141517; color:#F8FAFC; padding:12px 16px; font-size:13px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
+    .pay-pill { background:#10B981; color:#06281E; font-weight:800; text-decoration:none; padding:8px 14px; border-radius:8px; font-size:13px; }
+    .wrap { width:100%; max-width:1020px; margin:0 auto; padding:0 16px; }
+    header { padding:18px 0; border-bottom:1px solid #E5E2DC; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; }
+    .hero { padding:34px 0 26px; display:grid; grid-template-columns:1.1fr 0.9fr; gap:24px; align-items:start; }
+    .hero > *, .grid > * { min-width:0; }
+    @media (max-width:780px) { .hero { grid-template-columns:1fr; } .pay-pill { width:100%; text-align:center; } }
+    h1 { font-size:clamp(1.65rem,5vw,2.35rem); line-height:1.16; margin:0 0 12px; }
+    .card { background:#FFF; border:1px solid #E5E2DC; border-radius:14px; padding:20px; box-shadow:0 8px 24px rgba(0,0,0,.05); overflow-wrap:anywhere; }
+    label { display:block; font-size:12.5px; font-weight:700; color:#52565E; margin:10px 0 4px; }
+    input, select, textarea { width:100%; padding:10px 12px; border:1px solid #CFCBC4; border-radius:8px; font:inherit; font-size:15px; }
+    .btn { display:inline-flex; justify-content:center; align-items:center; background:#1E3A5F; color:#FFF; text-decoration:none; border:0; padding:12px 16px; border-radius:9px; font-weight:700; cursor:pointer; text-align:center; }
+    .btn-sec { background:#EFECE6; color:#141517; margin-top:8px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; padding:10px 0 30px; }
+    .est { background:#F3F2EE; border:1px solid #E5E2DC; border-radius:10px; padding:12px; margin:12px 0; font-size:14px; }
+    .ok { display:none; margin-top:10px; padding:10px; background:#E6F4EA; color:#0F5132; border-radius:8px; font-weight:600; font-size:13px; }
+  </style>
+</head>
+<body>
+  <div class="owner-bar">
+    <div><strong>DEMO VIVA PARA CONSTRUCTORA LAUZET (MIGUEL HIDALGO, CDMX) • Pre-Calificador B2B de Obra y Licitaciones</strong></div>
+    <a class="pay-pill" href="https://paypal.me/rodocid/400MXN" target="_blank" rel="noopener" onclick="trk('paypal_click',{amount:'$400 MXN',pos:'top'})">Activar Código Limpio — $400 MXN →</a>
+  </div>
+  <div class="wrap">
+    <header>
+      <div><strong>CONSTRUCTORA LAUZET, S.A. DE C.V.</strong><br><small style="color:#52565E">Av. Lago Alberto 442, Piso 5, Col. Anáhuac I Secc., Miguel Hidalgo, CDMX</small></div>
+      <a class="btn" href="mailto:contacto@constructoralauzet.com.mx">Contacto Oficial</a>
+    </header>
+    <section class="hero">
+      <div>
+        <h1>Ingeniería Civil, Urbanización, Edificación y Suministro Mayorista.</h1>
+        <p style="color:#52565E">Atención ejecutiva directa para empresas, desarrolladores e instituciones desde nuestras oficinas en Miguel Hidalgo, CDMX.</p>
+        <div class="card" style="box-shadow:none">
+          <div><strong>Ubicación:</strong> Av. Lago Alberto 442, Torre 5to Piso 503 A, Col. Anáhuac I Secc., Miguel Hidalgo, CDMX, C.P. 11320</div>
+          <div style="margin-top:4px"><strong>Contacto directo:</strong> Atención Corporativa, Licitaciones y Suministro Mayorista en toda la República</div>
+          <div style="margin-top:4px"><strong>Correo oficial:</strong> <a href="mailto:contacto@constructoralauzet.com.mx">contacto@constructoralauzet.com.mx</a></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 6px">Pre-Registro Rápido de Proyecto / Licitación</h3>
+        <label>División Requerida</label>
+        <select id="sv" onchange="calc()"><option>Obra Civil e Ingeniería</option><option>Infraestructura Vial y Urbanización</option><option>Construcción de Edificaciones</option><option>Infraestructura para Telecomunicaciones</option><option>Suministro Mayorista de Materiales y Equipos</option><option>Administración y Arrendamiento de Inmuebles</option></select>
+        <label>Ciudad / Estado del Proyecto</label>
+        <input id="dt" value="Ciudad de México / Área Metropolitana" oninput="calc()" />
+        <div class="est" id="est"></div>
+        <button class="btn" style="width:100%" onclick="goCTA()">Generar Correo Técnico Pre-Llenado →</button>
+        <a class="btn btn-sec" style="width:100%" href="mailto:contacto@constructoralauzet.com.mx">Escribir a contacto@constructoralauzet.com.mx</a>
+      </div>
+    </section>
+    <section class="grid">
+      <div class="card"><h3>Obra Civil y Urbanización</h3><p style="margin:0;color:#52565E">Pavimentación, edificación comercial o habitacional y proyectos ejecutivos bajo norma.</p></div>
+      <div class="card"><h3>Telecomunicaciones e Infraestructura</h3><p style="margin:0;color:#52565E">Planeación de costos, supervisión especializada y ejecución confidencial.</p></div>
+      <div class="card"><h3>Abastecimiento Mayorista</h3><p style="margin:0;color:#52565E">Lotes mayoristas de aceros, cementantes, material eléctrico e insumos industriales.</p></div>
+    </section>
+    <section class="card" style="border:2px solid #1E3A5F;margin-bottom:36px">
+      <h2 style="margin:0 0 8px">¿Directivos de Constructora Lauzet? Versión móvil ejecutiva — $400 MXN pago único</h2>
+      <p style="margin:0 0 12px;color:#52565E">En constructoralauzet.com.mx/contacto.html notamos una etiqueta de imagen vacía rota (src=''), textos cortados en campos móviles y carga diferida del formulario. Preparamos esta vista ejecutiva limpia por $400 MXN pago único con entrega inmediata del código fuente.</p>
+      <a class="btn" href="https://paypal.me/rodocid/400MXN" target="_blank" rel="noopener" onclick="trk('paypal_click',{amount:'$400 MXN',pos:'bottom'})">Obtener Código Completo — $400 MXN (PayPal) →</a>
+      <form onsubmit="rep(event)" style="margin-top:14px">
+        <label>Tu correo o WhatsApp para enviarte el archivo</label><input id="oc" required placeholder="contacto@constructoralauzet.com.mx" />
+        <label>ID de recibo PayPal o ajustes deseados</label><textarea id="om" rows="2" required placeholder="ID PayPal o cambios que necesites"></textarea>
+        <button class="btn" style="margin-top:10px" type="submit">Confirmar y Recibir Código →</button>
+        <div id="ok" class="ok">✓ Recibido. También puedes responder directo a rodolfocideldelangel@gmail.com para entrega inmediata.</div>
+      </form>
+    </section>
+  </div>
+  <script>
+    const INBOX="https://webhook.site/58199e81-ba14-4e01-b31b-8f8ef10b3bd5", PROSPECT="constructora-lauzet-cdmx";
+    const NT=new URLSearchParams(location.search).get("notrack")==="1";
+    function trk(ev,ex){if(NT)return;fetch(INBOX,{method:"POST",body:JSON.stringify({event:ev,prospect:PROSPECT,ref:new URLSearchParams(location.search).get("ref")||"direct",ts:new Date().toISOString(),...(ex||{})}),keepalive:true}).catch(()=>{});}
+    function calc(){const s=document.getElementById("sv").value,d=document.getElementById("dt").value;document.getElementById("est").innerHTML="<strong>Solicitud:</strong> "+s+"<br><span style='color:#0F5132;font-size:12px'>✓ "+d+"</span>";return {s,d};}
+    function goCTA(){const r=calc();trk("demo_widget_interact",{widget:"qualifier",...r});window.open("mailto:contacto@constructoralauzet.com.mx?subject=Requerimiento%20Comercial&body="+encodeURIComponent("Estimado equipo de Constructora Lauzet, solicitamos cotización para "+r.s+" ("+r.d+")."),"_blank");}
+    function rep(e){e.preventDefault();fetch(INBOX,{method:"POST",body:JSON.stringify({event:"owner_reply_via_a",prospect:PROSPECT,contact:document.getElementById("oc").value.trim(),message:document.getElementById("om").value.trim(),ts:new Date().toISOString()}),keepalive:true}).catch(()=>{});document.getElementById("ok").style.display="block";e.target.reset();}
+    calc();
+    if(new URLSearchParams(location.search).get("ref")) trk("demo_view");
+  </script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Huehez Inmobiliaria | Venta y Renta de Propiedades en CDMX, Edo. Méx., Manzanillo y Acapulco</title>
+  <meta name="description" content="Asesoría inmobiliaria profesional en CDMX, Estado de México, Manzanillo y Acapulco. Tel: (55) 5796-0830 y WhatsApp 56 1418 4568." />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <style>
+    *, *::before, *::after { box-sizing:border-box; }
+    html, body { margin:0; padding:0; max-width:100%; overflow-x:hidden; background:#FAF9F6; color:#141517; font-family:system-ui,-apple-system,sans-serif; line-height:1.55; }
+    .owner-bar { background:#141517; color:#F8FAFC; padding:12px 16px; font-size:13px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
+    .pay-pill { background:#10B981; color:#06281E; font-weight:800; text-decoration:none; padding:8px 14px; border-radius:8px; font-size:13px; }
+    .wrap { width:100%; max-width:1020px; margin:0 auto; padding:0 16px; }
+    header { padding:18px 0; border-bottom:1px solid #E5E2DC; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; }
+    .hero { padding:34px 0 26px; display:grid; grid-template-columns:1.1fr 0.9fr; gap:24px; align-items:start; }
+    .hero > *, .grid > * { min-width:0; }
+    @media (max-width:780px) { .hero { grid-template-columns:1fr; } .pay-pill { width:100%; text-align:center; } }
+    h1 { font-size:clamp(1.65rem,5vw,2.35rem); line-height:1.16; margin:0 0 12px; }
+    .card { background:#FFF; border:1px solid #E5E2DC; border-radius:14px; padding:20px; box-shadow:0 8px 24px rgba(0,0,0,.05); overflow-wrap:anywhere; }
+    label { display:block; font-size:12.5px; font-weight:700; color:#52565E; margin:10px 0 4px; }
+    input, select, textarea { width:100%; padding:10px 12px; border:1px solid #CFCBC4; border-radius:8px; font:inherit; font-size:15px; }
+    .btn { display:inline-flex; justify-content:center; align-items:center; background:#164E63; color:#FFF; text-decoration:none; border:0; padding:12px 16px; border-radius:9px; font-weight:700; cursor:pointer; text-align:center; }
+    .btn-sec { background:#EFECE6; color:#141517; margin-top:8px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; padding:10px 0 30px; }
+    .est { background:#F3F2EE; border:1px solid #E5E2DC; border-radius:10px; padding:12px; margin:12px 0; font-size:14px; }
+    .ok { display:none; margin-top:10px; padding:10px; background:#E6F4EA; color:#0F5132; border-radius:8px; font-weight:600; font-size:13px; }
+  </style>
+</head>
+<body>
+  <div class="owner-bar">
+    <div><strong>DEMO VIVA PARA HUEHEZ INMOBILIARIA • Corregido Mapa Roto, Desbordamiento y 'Envíar' + Filtro WhatsApp</strong></div>
+    <a class="pay-pill" href="https://paypal.me/rodocid/400MXN" target="_blank" rel="noopener" onclick="trk('paypal_click',{amount:'$400 MXN',pos:'top'})">Activar Código Limpio — $400 MXN →</a>
+  </div>
+  <div class="wrap">
+    <header>
+      <div><strong>Huehez Inmobiliaria</strong><br><small style="color:#52565E">CDMX • Edo. Méx. • Manzanillo • Acapulco | WhatsApp 56 1418 4568</small></div>
+      <a class="btn" href="tel:+525557960830">Llamar (55) 5796-0830</a>
+    </header>
+    <section class="hero">
+      <div>
+        <h1>Compra, Venta y Renta de Inmuebles en CDMX, Edo. Méx. y Costa del Pacífico.</h1>
+        <p style="color:#52565E">Atención inmobiliaria directa para casas, departamentos, bodegas industriales y propiedades en playa.</p>
+        <div class="card" style="box-shadow:none">
+          <div><strong>Ubicación:</strong> Poniente 148 No. 961, Col. Industrial Vallejo, Azcapotzalco, CDMX, C.P. 02300</div>
+          <div style="margin-top:4px"><strong>Contacto directo:</strong> Oficina: <a href="tel:+525557960830">(55) 5796-0830 Ext. 112</a> • WhatsApp: <a href="https://wa.me/525614184568">56 1418 4568</a></div>
+          <div style="margin-top:4px"><strong>Correo oficial:</strong> <a href="mailto:administracion2@huehezinmobiliaria.com.mx">administracion2@huehezinmobiliaria.com.mx</a></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 6px">Buscador Rápido de Asesoría por WhatsApp</h3>
+        <label>Operación que buscas</label>
+        <select id="sv" onchange="calc()"><option>Comprar Propiedad (Casa / Depto)</option><option>Rentar Inmueble / Bodega Comercial</option><option>Vender o Promover mi Propiedad</option><option>Propiedades en Manzanillo o Acapulco</option></select>
+        <label>Zona de interés</label>
+        <input id="dt" value="CDMX / Industrial Vallejo / Edo. Méx." oninput="calc()" />
+        <div class="est" id="est"></div>
+        <button class="btn" style="width:100%" onclick="goCTA()">Consultar Disponibilidad por WhatsApp →</button>
+        <a class="btn btn-sec" style="width:100%" href="tel:+525557960830">Llamar a Oficina: (55) 5796-0830</a>
+      </div>
+    </section>
+    <section class="grid">
+      <div class="card"><h3>CDMX y Zona Industrial</h3><p style="margin:0;color:#52565E">Comercialización y renta residencial, comercial e industrial en Azcapotzalco y área metropolitana.</p></div>
+      <div class="card"><h3>Destinos de Playa</h3><p style="margin:0;color:#52565E">Opciones seleccionadas de inversión y descanso en Manzanillo y Acapulco.</p></div>
+      <div class="card"><h3>Gestión Segura de Principio a Fin</h3><p style="margin:0;color:#52565E">Acompañamiento legal y comercial para propietarios, compradores y arrendatarios.</p></div>
+    </section>
+    <section class="card" style="border:2px solid #164E63;margin-bottom:36px">
+      <h2 style="margin:0 0 8px">¿Equipo de Huehez Inmobiliaria? Corrige tu página de contacto — $400 MXN pago único</h2>
+      <p style="margin:0 0 12px;color:#52565E">En huehezinmobiliaria.com.mx/Contacto.html el mapa incrustado aparece en blanco con error recortado, la página se desborda hacia la derecha, el teléfono fijo (55) 5796-0830 no es clicable, dice 'Envíar Correo' con acento erróneo, el título en Google es solo 'Contacto' y marca © 2023. Pago único de $400 MXN por el código móvil corregido.</p>
+      <a class="btn" href="https://paypal.me/rodocid/400MXN" target="_blank" rel="noopener" onclick="trk('paypal_click',{amount:'$400 MXN',pos:'bottom'})">Obtener Código Completo — $400 MXN (PayPal) →</a>
+      <form onsubmit="rep(event)" style="margin-top:14px">
+        <label>Tu correo o WhatsApp para enviarte el archivo</label><input id="oc" required placeholder="administracion2@huehezinmobiliaria.com.mx" />
+        <label>ID de recibo PayPal o ajustes deseados</label><textarea id="om" rows="2" required placeholder="ID PayPal o cambios que necesites"></textarea>
+        <button class="btn" style="margin-top:10px" type="submit">Confirmar y Recibir Código →</button>
+        <div id="ok" class="ok">✓ Recibido. También puedes responder directo a rodolfocideldelangel@gmail.com para entrega inmediata.</div>
+      </form>
+    </section>
+  </div>
+  <script>
+    const INBOX="https://webhook.site/58199e81-ba14-4e01-b31b-8f8ef10b3bd5", PROSPECT="huehez-inmobiliaria-cdmx";
+    const NT=new URLSearchParams(location.search).get("notrack")==="1";
+    function trk(ev,ex){if(NT)return;fetch(INBOX,{method:"POST",body:JSON.stringify({event:ev,prospect:PROSPECT,ref:new URLSearchParams(location.search).get("ref")||"direct",ts:new Date().toISOString(),...(ex||{})}),keepalive:true}).catch(()=>{});}
+    function calc(){const s=document.getElementById("sv").value,d=document.getElementById("dt").value;document.getElementById("est").innerHTML="<strong>Solicitud:</strong> "+s+"<br><span style='color:#0F5132;font-size:12px'>✓ "+d+"</span>";return {s,d};}
+    function goCTA(){const r=calc();trk("demo_widget_interact",{widget:"qualifier",...r});window.open("https://wa.me/525614184568?text="+encodeURIComponent("Hola Huehez Inmobiliaria, me interesa: "+r.s+" ("+r.d+")."),"_blank");}
+    function rep(e){e.preventDefault();fetch(INBOX,{method:"POST",body:JSON.stringify({event:"owner_reply_via_a",prospect:PROSPECT,contact:document.getElementById("oc").value.trim(),message:document.getElementById("om").value.trim(),ts:new Date().toISOString()}),keepalive:true}).catch(()=>{});document.getElementById("ok").style.display="block";e.target.reset();}
+    calc();
+    if(new URLSearchParams(location.search).get("ref")) trk("demo_view");
+  </script>
+</body>
+</html>
