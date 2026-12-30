@@ -609,3 +609,14 @@ h1 {
     padding: 0;
   }
 }
+
+/* Mobile overflow & header safety fixes */
+html, body { max-width: 100%; overflow-x: hidden; }
+.studio-pane > *, .offer-split > *, .field-grid > *, .field-grid-3 > * { min-width: 0; }
+pre, code { max-width: 100%; overflow-wrap: anywhere; word-break: break-word; }
+.header-inner { height: auto; min-height: 64px; padding: 10px 0; flex-wrap: nowrap; }
+.brand-mark { white-space: nowrap; flex-shrink: 0; }
+@media (max-width: 880px) {
+  .nav-hide-mobile { display: none !important; }
+  .nav-group { gap: 8px; }
+}
