@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Specialty Painting & Pressure Washing | Venice, Sarasota & Manatee, FL</title>
+  <meta name="description" content="4.6★ rated interior & exterior painting and pressure washing in Venice, FL. Call (941) 492-9700 for a free estimate." />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <style>
+    *, *::before, *::after { box-sizing:border-box; }
+    html, body { margin:0; padding:0; max-width:100%; overflow-x:hidden; background:#FAF9F6; color:#141517; font-family:system-ui,-apple-system,sans-serif; line-height:1.55; }
+    .owner-bar { background:#141517; color:#F8FAFC; padding:12px 16px; font-size:13px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
+    .pay-pill { background:#10B981; color:#06281E; font-weight:800; text-decoration:none; padding:8px 14px; border-radius:8px; font-size:13px; }
+    .wrap { width:100%; max-width:1020px; margin:0 auto; padding:0 16px; }
+    header { padding:18px 0; border-bottom:1px solid #E5E2DC; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; }
+    .hero { padding:34px 0 26px; display:grid; grid-template-columns:1.1fr 0.9fr; gap:24px; align-items:start; }
+    .hero > *, .grid > * { min-width:0; }
+    @media (max-width:780px) { .hero { grid-template-columns:1fr; } .pay-pill { width:100%; text-align:center; } }
+    h1 { font-size:clamp(1.65rem,5vw,2.4rem); line-height:1.16; margin:0 0 12px; }
+    .card { background:#FFF; border:1px solid #E5E2DC; border-radius:14px; padding:20px; box-shadow:0 8px 24px rgba(0,0,0,.05); overflow-wrap:anywhere; }
+    label { display:block; font-size:12.5px; font-weight:700; color:#52565E; margin:10px 0 4px; }
+    input, select, textarea { width:100%; padding:10px 12px; border:1px solid #CFCBC4; border-radius:8px; font:inherit; font-size:15px; }
+    .btn { display:inline-flex; justify-content:center; align-items:center; background:#164E63; color:#FFF; text-decoration:none; border:0; padding:12px 16px; border-radius:9px; font-weight:700; cursor:pointer; text-align:center; }
+    .btn-sec { background:#EFECE6; color:#141517; margin-top:8px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; padding:10px 0 30px; }
+    .est { background:#F3F2EE; border:1px solid #E5E2DC; border-radius:10px; padding:12px; margin:12px 0; font-size:14px; }
+    .ok { display:none; margin-top:10px; padding:10px; background:#E6F4EA; color:#0F5132; border-radius:8px; font-weight:600; font-size:13px; }
+  </style>
+</head>
+<body>
+  <div class="owner-bar">
+    <div><strong>LIVE DEMO FOR SPECIALTY PAINTING (VENICE, FL) • Fixed Misaligned Form & Dead '#' Quote Link</strong></div>
+    <a class="pay-pill" href="https://paypal.me/rodocid/25USD" target="_blank" rel="noopener" onclick="trk('paypal_click',{amount:'$25 USD'})">Get Full Code — $25 USD (PayPal) →</a>
+  </div>
+  <div class="wrap">
+    <header>
+      <div><strong>Specialty Painting & Pressure Washing</strong><br><small style="color:#52565E">Venice, FL • Serving Sarasota, Charlotte & Manatee Counties</small></div>
+      <a class="btn" href="tel:+19414929700">Call (941) 492-9700</a>
+    </header>
+    <section class="hero">
+      <div>
+        <h1>Interior, Exterior Painting & Pressure Washing in Venice, FL.</h1>
+        <p style="color:#52565E">Clean prep work, on-time crews, and competitive upfront pricing. Request a free painting quote in seconds.</p>
+        <div class="card" style="box-shadow:none">
+          <div><strong>Phone:</strong> <a href="tel:+19414929700">(941) 492-9700</a></div>
+          <div style="margin-top:4px"><strong>Area / Address:</strong> Venice, FL (Sarasota, Charlotte & Manatee Counties)</div>
+          <div style="margin-top:4px"><strong>Email:</strong> <a href="mailto:sppwfl@yahoo.com">sppwfl@yahoo.com</a></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 6px">Request Free Painting Quote</h3>
+        <label>Service Needed</label>
+        <select id="sv" onchange="calc()"><option>Interior Painting</option><option>Exterior Painting</option><option>Pressure Washing / Pool Deck</option><option>Kitchen Cabinets / Commercial</option></select>
+        <label>ZIP / City / Details</label>
+        <input id="dt" value="Venice / Sarasota, FL" oninput="calc()" />
+        <div class="est" id="est"></div>
+        <button class="btn" style="width:100%" onclick="goCTA()">Request Free Estimate (Text / WA) →</button>
+        <a class="btn btn-sec" style="width:100%" href="tel:+19414929700">1-Tap Call Now</a>
+      </div>
+    </section>
+    <section class="grid">
+      <div class="card"><h3>Interior & Exterior Painting</h3><p style="margin:0;color:#52565E">Careful surface prep, crisp lines, and spotless cleanup.</p></div>
+      <div class="card"><h3>Pressure Washing</h3><p style="margin:0;color:#52565E">Driveways, pool patios, lanais, and exterior siding refresh.</p></div>
+      <div class="card"><h3>Trusted Local Reputation</h3><p style="margin:0;color:#52565E">Highly rated by homeowners across Venice and Sarasota.</p></div>
+    </section>
+    <section class="card" style="border:2px solid #164E63;margin-bottom:36px">
+      <h2 style="margin:0 0 8px">Own Specialty Painting? Activate This Fixed Mobile Page — $25 USD Once</h2>
+      <p style="margin:0 0 12px;color:#52565E">On specialty-painting.com/contact.html, form fields sit staggered/misaligned horizontally, the 'GET FREE QUOTE' button links to '#', the page title is just 'Contact', and the footer says © 2024. One-time $25 USD gives you clean fixed source code.</p>
+      <a class="btn" href="https://paypal.me/rodocid/25USD" target="_blank" rel="noopener" onclick="trk('paypal_click',{amount:'$25 USD',pos:'bottom'})">Get Clean Source Code — $25 USD (PayPal) →</a>
+      <form onsubmit="rep(event)" style="margin-top:14px">
+        <label>Your Email or Phone</label><input id="oc" required placeholder="sppwfl@yahoo.com" />
+        <label>PayPal Receipt ID or Requested Edits</label><textarea id="om" rows="2" required placeholder="Receipt ID or edits"></textarea>
+        <button class="btn" style="margin-top:10px" type="submit">Confirm →</button>
+        <div id="ok" class="ok">✓ Received. We will email your clean source files right away.</div>
+      </form>
+    </section>
+  </div>
+  <script>
+    const INBOX="https://webhook.site/1b4ca4f0-306d-4ddb-8dc0-8aa6511902c4", PROSPECT="specialty-painting-fl";
+    const NT=new URLSearchParams(location.search).get("notrack")==="1";
+    function trk(ev,ex){if(NT)return;fetch(INBOX,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({event:ev,prospect:PROSPECT,ref:new URLSearchParams(location.search).get("ref")||"direct",ts:new Date().toISOString(),...(ex||{})}),keepalive:true}).catch(()=>{});}
+    function calc(){const s=document.getElementById("sv").value,d=document.getElementById("dt").value;document.getElementById("est").innerHTML="<strong>Selected:</strong> "+s+"<br><span style='color:#0F5132;font-size:12px'>✓ "+d+"</span>";return {s,d};}
+    function goCTA(){const r=calc();trk("demo_widget_interact",{widget:"quote_qualifier",...r});window.open("sms:+19414929700?body="+encodeURIComponent("Hi Specialty Painting, I'd like a free estimate for "+r.s+" ("+r.d+")."),"_blank");}
+    function rep(e){e.preventDefault();fetch(INBOX,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({event:"owner_reply_via_a",prospect:PROSPECT,contact:document.getElementById("oc").value.trim(),message:document.getElementById("om").value.trim(),ts:new Date().toISOString()}),keepalive:true}).catch(()=>{});document.getElementById("ok").style.display="block";e.target.reset();}
+    calc();trk("demo_view");
+  </script>
+</body>
+</html>

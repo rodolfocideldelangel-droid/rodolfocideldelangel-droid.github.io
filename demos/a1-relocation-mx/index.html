@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A1 Relocation | Mudanzas Locales, Foráneas e Internacionales en CDMX</title>
+  <meta name="description" content="Mudanzas locales, foráneas e internacionales, almacenaje y distribución desde Col. del Valle, CDMX. Tel: (55) 8000-7488." />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <style>
+    *, *::before, *::after { box-sizing:border-box; }
+    html, body { margin:0; padding:0; max-width:100%; overflow-x:hidden; background:#FAF9F6; color:#141517; font-family:system-ui,-apple-system,sans-serif; line-height:1.55; }
+    .owner-bar { background:#141517; color:#F8FAFC; padding:12px 16px; font-size:13px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
+    .pay-pill { background:#10B981; color:#06281E; font-weight:800; text-decoration:none; padding:8px 14px; border-radius:8px; font-size:13px; }
+    .wrap { width:100%; max-width:1020px; margin:0 auto; padding:0 16px; }
+    header { padding:18px 0; border-bottom:1px solid #E5E2DC; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; }
+    .hero { padding:34px 0 26px; display:grid; grid-template-columns:1.1fr 0.9fr; gap:24px; align-items:start; }
+    .hero > *, .grid > * { min-width:0; }
+    @media (max-width:780px) { .hero { grid-template-columns:1fr; } .pay-pill { width:100%; text-align:center; } }
+    h1 { font-size:clamp(1.65rem,5vw,2.4rem); line-height:1.16; margin:0 0 12px; }
+    .card { background:#FFF; border:1px solid #E5E2DC; border-radius:14px; padding:20px; box-shadow:0 8px 24px rgba(0,0,0,.05); overflow-wrap:anywhere; }
+    label { display:block; font-size:12.5px; font-weight:700; color:#52565E; margin:10px 0 4px; }
+    input, select, textarea { width:100%; padding:10px 12px; border:1px solid #CFCBC4; border-radius:8px; font:inherit; font-size:15px; }
+    .btn { display:inline-flex; justify-content:center; align-items:center; background:#1E3A5F; color:#FFF; text-decoration:none; border:0; padding:12px 16px; border-radius:9px; font-weight:700; cursor:pointer; text-align:center; }
+    .btn-sec { background:#EFECE6; color:#141517; margin-top:8px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; padding:10px 0 30px; }
+    .est { background:#F3F2EE; border:1px solid #E5E2DC; border-radius:10px; padding:12px; margin:12px 0; font-size:14px; }
+    .ok { display:none; margin-top:10px; padding:10px; background:#E6F4EA; color:#0F5132; border-radius:8px; font-weight:600; font-size:13px; }
+  </style>
+</head>
+<body>
+  <div class="owner-bar">
+    <div><strong>DEMO VIVA PARA A1 RELOCATION (CDMX) • Corregido ©2012, Video Roto y Correo '#' + Cotizador</strong></div>
+    <a class="pay-pill" href="https://paypal.me/rodocid/450MXN" target="_blank" rel="noopener" onclick="trk('paypal_click',{amount:'$450 MXN'})">Activar Código — $450 MXN (PayPal) →</a>
+  </div>
+  <div class="wrap">
+    <header>
+      <div><strong>A1 Relocation / Mudanzas</strong><br><small style="color:#52565E">Col. del Valle, Benito Juárez, CDMX • Local, Foránea e Internacional</small></div>
+      <a class="btn" href="tel:+525580007488">Llamar (55) 8000-7488</a>
+    </header>
+    <section class="hero">
+      <div>
+        <h1>Mudanzas Locales, Foráneas e Internacionales con Cuidado Total.</h1>
+        <p style="color:#52565E">Cotiza tu mudanza, almacenaje o distribución desde el celular en segundos.</p>
+        <div class="card" style="box-shadow:none">
+          <div><strong>Teléfono:</strong> <a href="tel:+525580007488">(55) 8000-7488</a></div>
+          <div style="margin-top:4px"><strong>Dirección:</strong> Aniceto Ortega #817, Col. del Valle, Benito Juárez, CDMX 03100</div>
+          <div style="margin-top:4px"><strong>Correo:</strong> <a href="mailto:info@a1urs.com">info@a1urs.com</a></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 6px">Cotizador Rápido de Mudanza</h3>
+        <label>Tipo de Mudanza / Servicio</label>
+        <select id="sv" onchange="calc()"><option>Mudanza local</option><option>Mudanza foránea</option><option>Mudanza internacional</option><option>Carga general / Almacenaje</option></select>
+        <label>Origen → Destino y fecha aprox.</label>
+        <input id="dt" value="CDMX → Destino" oninput="calc()" />
+        <div class="est" id="est"></div>
+        <button class="btn" style="width:100%" onclick="goCTA()">Cotizar Mudanza por WhatsApp →</button>
+        <a class="btn btn-sec" style="width:100%" href="tel:+525580007488">Llamar: (55) 8000-7488</a>
+      </div>
+    </section>
+    <section class="grid">
+      <div class="card"><h3>Mudanza Local y Foránea</h3><p style="margin:0;color:#52565E">Empaque profesional, traslado seguro y entrega puntual puerta a puerta.</p></div>
+      <div class="card"><h3>Mudanza Internacional</h3><p style="margin:0;color:#52565E">Coordinación logística y aduanal para traslados de hogar y oficina.</p></div>
+      <div class="card"><h3>Almacenaje y Distribución</h3><p style="margin:0;color:#52565E">Resguardo seguro para mobiliario residencial y carga corporativa.</p></div>
+    </section>
+    <section class="card" style="border:2px solid #1E3A5F;margin-bottom:36px">
+      <h2 style="margin:0 0 8px">¿Equipo de A1 Relocation? Actualiza tu página hoy — $450 MXN pago único</h2>
+      <p style="margin:0 0 12px;color:#52565E">En a1-relocation.com.mx/cotizacones/contacto.html encontramos detalles antiguos: pie de página © 2012, video de YouTube bloqueado por HTTP que deja un hueco en blanco, enlace de correo roto ('#'), error tipográfico 'privaciad' y URL 'cotizacones'. Pago único de $450 MXN por el código móvil corregido.</p>
+      <a class="btn" href="https://paypal.me/rodocid/450MXN" target="_blank" rel="noopener" onclick="trk('paypal_click',{amount:'$450 MXN',pos:'bottom'})">Obtener Código Limpio — $450 MXN (PayPal) →</a>
+      <form onsubmit="rep(event)" style="margin-top:14px">
+        <label>Correo o WhatsApp</label><input id="oc" required placeholder="info@a1urs.com" />
+        <label>ID de recibo PayPal o ajustes</label><textarea id="om" rows="2" required placeholder="ID PayPal o cambios requeridos"></textarea>
+        <button class="btn" style="margin-top:10px" type="submit">Confirmar →</button>
+        <div id="ok" class="ok">✓ Recibido. Enviaremos el paquete completo listo para su servidor.</div>
+      </form>
+    </section>
+  </div>
+  <script>
+    const INBOX="https://webhook.site/1b4ca4f0-306d-4ddb-8dc0-8aa6511902c4", PROSPECT="a1-relocation-mx";
+    const NT=new URLSearchParams(location.search).get("notrack")==="1";
+    function trk(ev,ex){if(NT)return;fetch(INBOX,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({event:ev,prospect:PROSPECT,ref:new URLSearchParams(location.search).get("ref")||"direct",ts:new Date().toISOString(),...(ex||{})}),keepalive:true}).catch(()=>{});}
+    function calc(){const s=document.getElementById("sv").value,d=document.getElementById("dt").value;document.getElementById("est").innerHTML="<strong>Resumen:</strong> "+s+"<br><span style='color:#0F5132;font-size:12px'>✓ "+d+"</span>";return {s,d};}
+    function goCTA(){const r=calc();trk("demo_widget_interact",{widget:"quote_qualifier",...r});window.open("https://wa.me/525580007488?text="+encodeURIComponent("Hola A1 Relocation, quiero cotizar: "+r.s+" ("+r.d+")."),"_blank");}
+    function rep(e){e.preventDefault();fetch(INBOX,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({event:"owner_reply_via_a",prospect:PROSPECT,contact:document.getElementById("oc").value.trim(),message:document.getElementById("om").value.trim(),ts:new Date().toISOString()}),keepalive:true}).catch(()=>{});document.getElementById("ok").style.display="block";e.target.reset();}
+    calc();trk("demo_view");
+  </script>
+</body>
+</html>
