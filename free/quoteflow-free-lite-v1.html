@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuoteFlow Lite (Free Edition) — Offline Quote, PayPal Deposit & WhatsApp CTA Builder</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 0; background: #F8FAFC; color: #0F172A; line-height: 1.5; }
+    .bar { background: #0F172A; color: #F8FAFC; padding: 12px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; font-size: 13px; }
+    .bar a { background: #10B981; color: #052E16; text-decoration: none; font-weight: 700; padding: 6px 14px; border-radius: 6px; }
+    .wrap { max-width: 820px; margin: 28px auto; padding: 0 18px; }
+    .card { background: #FFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 22px; margin-bottom: 18px; box-shadow: 0 4px 14px rgba(15,23,42,0.04); }
+    label { display: block; font-size: 12px; font-weight: 700; color: #475569; margin: 10px 0 4px; }
+    input, select, textarea { width: 100%; box-sizing: border-box; padding: 9px 11px; border: 1px solid #CBD5E1; border-radius: 8px; font: inherit; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    button { background: #0F172A; color: #FFF; border: 0; padding: 11px 16px; border-radius: 8px; font-weight: 700; cursor: pointer; margin-top: 12px; }
+    pre { background: #0F172A; color: #E2E8F0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 12.5px; white-space: pre-wrap; }
+    @media print { .no-print { display: none !important; } body { background: #FFF; } .card { border: 0; box-shadow: none; } }
+  </style>
+</head>
+<body>
+  <div class="bar no-print">
+    <span><strong>QuoteFlow Lite v1.0 (Free Single-File Tool)</strong> — Need Whitelabel PDF Proposals + 6 B2B Landing Templates + Multi-Service WhatsApp Drawer?</span>
+    <a href="https://rodolfocideldelangel-droid.github.io/?ref=gh_release_lite#pro-kit" target="_blank" rel="noopener">Unlock Whitelabel Pro Kit ($15 USD) →</a>
+  </div>
+  <div class="wrap">
+    <div class="card">
+      <h2 style="margin:0 0 6px">Instant Client Quote & 50% PayPal Deposit Generator</h2>
+      <div class="row">
+        <div><label>Client / Company Name</label><input id="client" value="Acme Dental Clinic" oninput="calc()" /></div>
+        <div><label>Service Description</label><input id="svc" value="Mobile Landing Page & WhatsApp Booking Setup" oninput="calc()" /></div>
+      </div>
+      <div class="row">
+        <div><label>Total Project Price</label><input type="number" id="price" value="300" min="1" oninput="calc()" /></div>
+        <div><label>Currency & Your PayPal.Me Handle</label>
+          <div class="row">
+            <select id="cur" onchange="calc()"><option>USD</option><option>MXN</option><option>EUR</option></select>
+            <input id="pp" value="yourhandle" placeholder="paypal.me handle" oninput="calc()" />
+          </div>
+        </div>
+      </div>
+      <div id="summary" style="margin-top:14px;padding:12px;background:#F1F5F9;border-radius:8px;font-size:14px"></div>
+      <div class="no-print">
+        <button onclick="window.print()">Print / Save Quote PDF</button>
+        <button style="background:#10B981;color:#052E16;margin-left:8px" onclick="navigator.clipboard.writeText(document.getElementById('wa').textContent)">Copy WhatsApp Closing Script</button>
+      </div>
+    </div>
+    <div class="card no-print">
+      <h3 style="margin:0 0 8px">Ready-to-Send WhatsApp Closing Message</h3>
+      <pre id="wa"></pre>
+    </div>
+  </div>
+  <script>
+    function calc() {
+      const c = document.getElementById('client').value || 'Client';
+      const s = document.getElementById('svc').value || 'Project';
+      const total = parseFloat(document.getElementById('price').value) || 0;
+      const dep = (total * 0.5).toFixed(2).replace(/\.00$/, '');
+      const cur = document.getElementById('cur').value;
+      const pp = (document.getElementById('pp').value || 'yourhandle').trim();
+      const link = 'https://paypal.me/' + pp + '/' + dep + cur;
+      document.getElementById('summary').innerHTML =
+        '<strong>Proposal for ' + c + ':</strong> ' + s + '<br>' +
+        '<strong>Total:</strong> ' + total + ' ' + cur + ' &nbsp;|&nbsp; <strong>50% Start Deposit:</strong> ' + dep + ' ' + cur + '<br>' +
+        '<strong>Direct 1-Click Deposit Link:</strong> <a href="' + link + '" target="_blank">' + link + '</a>';
+      document.getElementById('wa').textContent =
+        'Hi ' + c + ', here is the summary for ' + s + ':\n' +
+        '• Total investment: ' + total + ' ' + cur + '\n' +
+        '• 50% deposit to start today (' + dep + ' ' + cur + '): ' + link + '\n' +
+        'Once confirmed, we begin right away.';
+    }
+    calc();
+  </script>
+</body>
+</html>
