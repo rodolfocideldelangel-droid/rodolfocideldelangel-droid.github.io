@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora de Liquidación y Finiquito LFT México (Gratis + Widget para Despachos)</title>
+  <meta name="description" content="Calcula gratis tu liquidación por despido injustificado conforme a la Ley Federal del Trabajo (LFT México): 3 meses de indemnización, prima de antigüedad, aguinaldo y vacaciones. Widget embebible para abogados laborales." />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <style>
+    :root { --bg:#F8FAFC; --card:#FFFFFF; --ink:#0F172A; --muted:#475569; --line:#E2E8F0; --accent:#1E3A8A; --green:#10B981; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
+    .top { background:#0F172A; color:#F8FAFC; padding:11px 18px; font-size:13px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; }
+    .top a { background:var(--green); color:#052E16; font-weight:800; text-decoration:none; padding:6px 13px; border-radius:7px; font-size:12.5px; }
+    .wrap { max-width:920px; margin:28px auto; padding:0 18px; }
+    .grid { display:grid; grid-template-columns:1.05fr 0.95fr; gap:22px; align-items:start; }
+    @media (max-width:800px) { .grid { grid-template-columns:1fr; } }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:24px; box-shadow:0 8px 24px rgba(15,23,42,0.05); margin-bottom:22px; }
+    h1 { font-size:clamp(1.65rem,3vw,2.25rem); line-height:1.18; margin:0 0 10px; }
+    label { display:block; font-size:0.82rem; font-weight:700; color:var(--muted); margin:12px 0 4px; }
+    input, select, textarea { width:100%; padding:10px 12px; border:1px solid #CBD5E1; border-radius:8px; font:inherit; }
+    .res { background:#EFF6FF; border:1px solid #BFDBFE; border-radius:12px; padding:18px; }
+    .big { font-size:1.85rem; font-weight:800; color:var(--accent); margin:4px 0 10px; }
+    .btn { display:inline-flex; justify-content:center; align-items:center; background:var(--accent); color:#FFF; text-decoration:none; border:0; padding:12px 18px; border-radius:9px; font-weight:700; cursor:pointer; }
+    .btn-green { background:var(--green); color:#052E16; }
+    .ok { display:none; margin-top:10px; padding:10px; background:#DCFCE7; color:#14532D; border-radius:8px; font-weight:600; font-size:0.88rem; }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <span><strong>¿Tienes un Despacho Laboral o Contable?</strong> Instala esta calculadora con tu logo y botón directo a tu WhatsApp en tu web.</span>
+    <a href="#widget-despachos">Obtener Widget Whitelabel ($290 MXN) →</a>
+  </div>
+  <div class="wrap">
+    <div class="card">
+      <h1>Calculadora de Liquidación por Despido Injustificado (LFT México)</h1>
+      <p style="margin:0 0 18px;color:var(--muted)">Estimación orientativa inmediata conforme a la Ley Federal del Trabajo (indemnización constitucional de 90 días, prima de antigüedad de 12 días por año y partes proporcionales básicas).</p>
+      <div class="grid">
+        <div>
+          <label>Salario Mensual Bruto ($ MXN)</label>
+          <input type="number" id="sal" value="18000" min="1000" step="500" oninput="calcLFT()" />
+          <label>Años Completos Trabajados</label>
+          <input type="number" id="yrs" value="3" min="0" max="50" step="0.5" oninput="calcLFT()" />
+          <label>Días de Aguinaldo Anual en Contrato</label>
+          <input type="number" id="ag" value="15" min="15" max="90" step="1" oninput="calcLFT()" />
+          <button class="btn" style="margin-top:16px;width:100%" onclick="window.print()">Imprimir / Guardar Estimación en PDF</button>
+        </div>
+        <div class="res">
+          <div style="font-size:0.82rem;font-weight:700;color:var(--muted)">ESTIMACIÓN TOTAL DE LIQUIDACIÓN</div>
+          <div class="big" id="tot">$0 MXN</div>
+          <div id="breakdown" style="font-size:0.9rem;color:#1E293B"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="widget-despachos" class="card" style="border:2px solid var(--accent)">
+      <div class="grid">
+        <div>
+          <div style="font-size:12px;font-weight:800;color:var(--accent);letter-spacing:0.04em">WIDGET B2B PARA ABOGADOS LABORALES Y CONTADORES • PAGO ÚNICO</div>
+          <h2 style="margin:6px 0 10px">Capta clientes de liquidación laboral directo a tu WhatsApp — $290 MXN ($15 USD)</h2>
+          <p style="color:var(--muted);font-size:0.94rem">Recibe el código HTML/JS whitelabel sin marcas externas, configurado con el nombre de tu despacho, tus colores y botón directo a tu WhatsApp con el monto pre-calculado del trabajador, más el paquete completo <strong>QuoteFlow Pro Kit</strong> (cotizador PDF de honorarios + 6 plantillas web).</p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px">
+            <a class="btn btn-green" href="https://paypal.me/rodocid/290MXN" target="_blank" rel="noopener" onclick="trk('paypal_click',{product:'lft_widget_mxn',amount:'290MXN'})">Comprar en Pesos — $290 MXN (PayPal) →</a>
+            <a class="btn" href="https://paypal.me/rodocid/15USD" target="_blank" rel="noopener" onclick="trk('paypal_click',{product:'lft_widget_usd',amount:'15USD'})">Pay in USD — $15 USD →</a>
+          </div>
+        </div>
+        <form onsubmit="claimWidget(event)">
+          <h3 style="margin:0 0 6px;font-size:1.02rem">Confirmar Pago y Recibir Widget Personalizado</h3>
+          <label>Correo o WhatsApp de tu Despacho</label>
+          <input id="c-email" required placeholder="contacto@tudespacho.mx / WhatsApp" />
+          <label>ID de Recibo PayPal + Nombre y WhatsApp del Despacho</label>
+          <textarea id="c-msg" rows="3" required placeholder="ID PayPal + Nombre de tu despacho + Número WhatsApp a conectar"></textarea>
+          <button type="submit" class="btn" style="margin-top:10px;width:100%">Enviar Datos de Entrega →</button>
+          <div id="c-ok" class="ok">✓ Datos registrados. También puedes descargar de inmediato el paquete base en <a href="/#pro-kit">QuoteFlow Studio</a> o escribir a rodolfocideldelangel@gmail.com.</div>
+        </form>
+      </div>
+    </div>
+  </div>
+  <script>
+    const INBOX = "https://webhook.site/1b4ca4f0-306d-4ddb-8dc0-8aa6511902c4";
+    const NO_TRACK = new URLSearchParams(location.search).get("notrack") === "1";
+    function trk(ev, extra) {
+      if (NO_TRACK) return;
+      fetch(INBOX, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ event: ev, page: "tool_lft_mexico", referrer: document.referrer || "direct", ts: new Date().toISOString(), ...(extra || {}) }),
+        keepalive: true
+      }).catch(() => {});
+    }
+    function calcLFT() {
+      const sal = parseFloat(document.getElementById("sal").value) || 0;
+      const yrs = parseFloat(document.getElementById("yrs").value) || 0;
+      const agDays = parseFloat(document.getElementById("ag").value) || 15;
+      const sd = sal / 30;
+      const indem90 = sd * 90;
+      const topePrima = Math.min(sd, 557.80); // referencia 2x SMG orientativo
+      const primaAnt = topePrima * 12 * yrs;
+      const propAg = sd * (agDays * 0.5);
+      const propVacPrima = sd * 12 * 0.5 * 1.25;
+      const total = Math.round(indem90 + primaAnt + propAg + propVacPrima);
+      const fmt = n => "$" + Math.round(n).toLocaleString("es-MX") + " MXN";
+      document.getElementById("tot").textContent = fmt(total);
+      document.getElementById("breakdown").innerHTML =
+        "• Indemnización constitucional (3 meses): <strong>" + fmt(indem90) + "</strong><br>" +
+        "• Prima de antigüedad (12 días/año con tope LFT): <strong>" + fmt(primaAnt) + "</strong><br>" +
+        "• Aguinaldo y vacaciones proporcionales est.: <strong>" + fmt(propAg + propVacPrima) + "</strong>";
+    }
+    function claimWidget(e) {
+      e.preventDefault();
+      fetch(INBOX, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          event: "payment_claim",
+          product: "lft_widget_pro",
+          contact: document.getElementById("c-email").value.trim(),
+          message: document.getElementById("c-msg").value.trim(),
+          ts: new Date().toISOString()
+        }),
+        keepalive: true
+      }).catch(() => {});
+      document.getElementById("c-ok").style.display = "block";
+      e.target.reset();
+    }
+    calcLFT();
+    trk("store_view", { subpage: "lft_calculator" });
+  </script>
+</body>
+</html>
