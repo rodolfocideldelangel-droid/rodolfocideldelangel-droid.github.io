@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Despacho Contable Integral SI2000 | Contabilidad, SAT y CFDI 4.0 en CDMX</title>
+  <meta name="description" content="Contadores públicos certificados en Ciudad de México: contabilidad general, impuestos SAT, nómina IMSS y facturación electrónica CFDI 4.0. Tel: +52 55 1866 0881." />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <style>
+    *, *::before, *::after { box-sizing:border-box; }
+    html, body { margin:0; padding:0; max-width:100%; overflow-x:hidden; background:#FAF9F6; color:#141517; font-family:system-ui,-apple-system,sans-serif; line-height:1.55; }
+    .owner-bar { background:#141517; color:#F8FAFC; padding:12px 16px; font-size:13px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
+    .pay-pill { background:#10B981; color:#06281E; font-weight:800; text-decoration:none; padding:8px 14px; border-radius:8px; font-size:13px; }
+    .wrap { width:100%; max-width:1020px; margin:0 auto; padding:0 16px; }
+    header { padding:18px 0; border-bottom:1px solid #E5E2DC; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; }
+    .hero { padding:34px 0 26px; display:grid; grid-template-columns:1.1fr 0.9fr; gap:24px; align-items:start; }
+    .hero > *, .grid > * { min-width:0; }
+    @media (max-width:780px) { .hero { grid-template-columns:1fr; } .pay-pill { width:100%; text-align:center; } }
+    h1 { font-size:clamp(1.7rem,5vw,2.45rem); line-height:1.16; margin:0 0 12px; }
+    .card { background:#FFF; border:1px solid #E5E2DC; border-radius:14px; padding:20px; box-shadow:0 8px 24px rgba(0,0,0,.05); }
+    label { display:block; font-size:12.5px; font-weight:700; color:#52565E; margin:10px 0 4px; }
+    input, select, textarea { width:100%; padding:10px 12px; border:1px solid #CFCBC4; border-radius:8px; font:inherit; font-size:15px; }
+    .btn { display:inline-flex; justify-content:center; align-items:center; background:#0F4C5C; color:#FFF; text-decoration:none; border:0; padding:12px 16px; border-radius:9px; font-weight:700; cursor:pointer; text-align:center; }
+    .btn-sec { background:#EFECE6; color:#141517; margin-top:8px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; padding:10px 0 30px; }
+    .est { background:#F3F2EE; border:1px solid #E5E2DC; border-radius:10px; padding:12px; margin:12px 0; font-size:14px; }
+    .ok { display:none; margin-top:10px; padding:10px; background:#E6F4EA; color:#0F5132; border-radius:8px; font-weight:600; font-size:13px; }
+  </style>
+</head>
+<body>
+  <div class="owner-bar">
+    <div><strong>DEMO VIVA PARA DESPACHO CONTABLE SI2000 (CDMX)</strong> • Corregido el texto "Calle Ejemplo 123" + Cotizador Contable</div>
+    <a class="pay-pill" href="https://paypal.me/rodocid/450MXN" target="_blank" rel="noopener" onclick="trk('paypal_click',{amount:'$450 MXN'})">Activar Versión Lista — $450 MXN →</a>
+  </div>
+  <div class="wrap">
+    <header>
+      <div><strong>Despacho Contable Integral SI2000</strong><br><small style="color:#52565E">Contabilidad • Fiscal SAT • Nómina IMSS • CFDI 4.0</small></div>
+      <a class="btn" href="tel:+525518660881">55 1866 0881</a>
+    </header>
+    <section class="hero">
+      <div>
+        <h1>Tu contabilidad, impuestos y facturación CFDI 4.0 al día en CDMX.</h1>
+        <p style="color:#52565E">Contadores públicos certificados para PyMEs y personas físicas. Calcula un estimado rápido de tu servicio y agenda asesoría directa por WhatsApp.</p>
+        <div class="card" style="box-shadow:none">
+          <div><strong>Teléfono:</strong> <a href="tel:+525518660881">+52 55 1866 0881</a></div>
+          <div style="margin-top:4px"><strong>Correo:</strong> contacto@si2000.com.mx</div>
+          <div style="margin-top:4px"><strong>Horario:</strong> Lunes a viernes, 9:00 a 18:00</div>
+        </div>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 6px">Pre-Cotizador Rápido de Servicio</h3>
+        <label>Servicio</label>
+        <select id="sv" onchange="calc()">
+          <option value="Contabilidad general">Contabilidad general</option>
+          <option value="Impuestos y SAT">Impuestos y regularización SAT</option>
+          <option value="Nómina e IMSS">Nómina e IMSS</option>
+          <option value="Facturación electrónica CFDI 4.0">Facturación electrónica CFDI 4.0</option>
+        </select>
+        <label>Tipo de Contribuyente</label>
+        <select id="rg" onchange="calc()">
+          <option value="Persona Física / RESICO">Persona Física / RESICO</option>
+          <option value="Persona Moral (PyME)">Persona Moral (PyME)</option>
+        </select>
+        <div class="est" id="est"></div>
+        <button class="btn" style="width:100%" onclick="goWA()">Cotizar por WhatsApp →</button>
+        <a class="btn btn-sec" style="width:100%" href="tel:+525518660881">Llamar: 55 1866 0881</a>
+      </div>
+    </section>
+    <section class="grid">
+      <div class="card"><h3>Contabilidad e Impuestos SAT</h3><p style="margin:0;color:#52565E">Declaraciones mensuales, anuales, RESICO y planeación fiscal preventiva.</p></div>
+      <div class="card"><h3>Nómina e IMSS</h3><p style="margin:0;color:#52565E">Cálculo puntual, timbrado de recibos y cumplimiento ante IMSS e INFONAVIT.</p></div>
+      <div class="card"><h3>Facturación CFDI 4.0</h3><p style="margin:0;color:#52565E">Emisión ágil de facturas, complementos de pago y soporte continuo.</p></div>
+    </section>
+    <section class="card" style="border:2px solid #0F4C5C;margin-bottom:36px">
+      <h2 style="margin:0 0 8px">¿Titular de SI2000? Activa esta versión limpia — $450 MXN pago único</h2>
+      <p style="margin:0 0 12px;color:#52565E">En <code>si2000.com.mx/contacto.html</code> quedó visible la dirección de prueba <em>"Calle Ejemplo 123, C.P. 00000"</em>. Esta vista quita ese texto y suma un pre-cotizador móvil conectado a WhatsApp. Pago único de $450 MXN por el código listo para su servidor.</p>
+      <a class="btn" href="https://paypal.me/rodocid/450MXN" target="_blank" rel="noopener" onclick="trk('paypal_click',{amount:'$450 MXN',pos:'bottom'})">Obtener Código — $450 MXN (PayPal) →</a>
+      <form onsubmit="rep(event)" style="margin-top:14px">
+        <label>Correo o WhatsApp</label><input id="oc" required placeholder="contacto@si2000.com.mx" />
+        <label>ID de recibo PayPal o dirección real a poner</label><textarea id="om" rows="2" required placeholder="ID PayPal + su dirección real"></textarea>
+        <button class="btn" style="margin-top:10px" type="submit">Confirmar →</button>
+        <div id="ok" class="ok">✓ Recibido. Enviaremos el paquete completo listo para su servidor.</div>
+      </form>
+    </section>
+  </div>
+  <script>
+    const INBOX="https://webhook.site/1b4ca4f0-306d-4ddb-8dc0-8aa6511902c4", PROSPECT="si2000-despacho-contable";
+    const NT=new URLSearchParams(location.search).get("notrack")==="1";
+    function trk(ev,ex){if(NT)return;fetch(INBOX,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({event:ev,prospect:PROSPECT,ref:new URLSearchParams(location.search).get("ref")||"direct",ts:new Date().toISOString(),...(ex||{})}),keepalive:true}).catch(()=>{});}
+    function calc(){const s=document.getElementById("sv").value,r=document.getElementById("rg").value;document.getElementById("est").innerHTML="<strong>Consulta:</strong> "+s+" ("+r+")<br><span style='color:#0F5132;font-size:12px'>✓ Asesoría inicial gratuita • Respuesta en &lt;24h hábiles</span>";return {s,r};}
+    function goWA(){const r=calc();trk("demo_widget_interact",{widget:"accounting_qualifier",...r});window.open("https://wa.me/525518660881?text="+encodeURIComponent("Hola SI2000, quiero cotizar "+r.s+" para "+r.r+"."),"_blank");}
+    function rep(e){e.preventDefault();fetch(INBOX,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({event:"owner_reply_via_a",prospect:PROSPECT,contact:document.getElementById("oc").value.trim(),message:document.getElementById("om").value.trim(),ts:new Date().toISOString()}),keepalive:true}).catch(()=>{});document.getElementById("ok").style.display="block";e.target.reset();}
+    calc();trk("demo_view");
+  </script>
+</body>
+</html>
