@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notaría 47 CDMX — Lic. Alfredo Miguel Morán Moguel | Pedregal</title>
+  <meta name="description" content="Notaría Pública 47 de la Ciudad de México en Jardines del Pedregal. Escrituración, testamentos, poderes y sociedades. Citas al 55 5677 8777." />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <style>
+    *, *::before, *::after { box-sizing:border-box; }
+    html, body { margin:0; padding:0; max-width:100%; overflow-x:hidden; background:#FAF9F6; color:#141517; font-family:system-ui,-apple-system,sans-serif; line-height:1.55; }
+    .owner-bar { background:#141517; color:#F8FAFC; padding:12px 16px; font-size:13px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
+    .pay-pill { background:#10B981; color:#06281E; font-weight:800; text-decoration:none; padding:8px 14px; border-radius:8px; font-size:13px; }
+    .wrap { width:100%; max-width:1020px; margin:0 auto; padding:0 16px; }
+    header { padding:18px 0; border-bottom:1px solid #E5E2DC; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; }
+    .hero { padding:34px 0 26px; display:grid; grid-template-columns:1.1fr 0.9fr; gap:24px; align-items:start; }
+    .hero > *, .grid > * { min-width:0; }
+    @media (max-width:780px) { .hero { grid-template-columns:1fr; } .pay-pill { width:100%; text-align:center; } }
+    h1 { font-size:clamp(1.65rem,5vw,2.4rem); line-height:1.16; margin:0 0 12px; }
+    .card { background:#FFF; border:1px solid #E5E2DC; border-radius:14px; padding:20px; box-shadow:0 8px 24px rgba(0,0,0,.05); overflow-wrap:anywhere; }
+    label { display:block; font-size:12.5px; font-weight:700; color:#52565E; margin:10px 0 4px; }
+    input, select, textarea { width:100%; padding:10px 12px; border:1px solid #CFCBC4; border-radius:8px; font:inherit; font-size:15px; }
+    .btn { display:inline-flex; justify-content:center; align-items:center; background:#1E3A5F; color:#FFF; text-decoration:none; border:0; padding:12px 16px; border-radius:9px; font-weight:700; cursor:pointer; text-align:center; }
+    .btn-sec { background:#EFECE6; color:#141517; margin-top:8px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; padding:10px 0 30px; }
+    .est { background:#F3F2EE; border:1px solid #E5E2DC; border-radius:10px; padding:12px; margin:12px 0; font-size:14px; }
+    .ok { display:none; margin-top:10px; padding:10px; background:#E6F4EA; color:#0F5132; border-radius:8px; font-weight:600; font-size:13px; }
+  </style>
+</head>
+<body>
+  <div class="owner-bar">
+    <div><strong>DEMO VIVA PARA NOTARÍA 47 CDMX (JARDINES DEL PEDREGAL) • Selector de Trámites + WhatsApp</strong></div>
+    <a class="pay-pill" href="https://paypal.me/rodocid/450MXN" target="_blank" rel="noopener" onclick="trk('paypal_click',{amount:'$450 MXN'})">Activar Versión Lista — $450 MXN →</a>
+  </div>
+  <div class="wrap">
+    <header>
+      <div><strong>Notaría 47 de la CDMX</strong><br><small style="color:#52565E">Lic. Alfredo Miguel Morán Moguel • Jardines del Pedregal</small></div>
+      <a class="btn" href="tel:+525556778777">Llamar: 55 5677 8777</a>
+    </header>
+    <section class="hero">
+      <div>
+        <h1>Certeza Jurídica Notarial en Jardines del Pedregal, CDMX.</h1>
+        <p style="color:#52565E">Agenda tu cita de escrituración, testamento, poderes o actas corporativas en 1 toque desde tu celular.</p>
+        <div class="card" style="box-shadow:none">
+          <div><strong>Dirección:</strong> Av. Paseo del Pedregal 935, Jardines del Pedregal, Álvaro Obregón, C.P. 01900, CDMX</div>
+          <div style="margin-top:4px"><strong>Horario:</strong> Lunes a Viernes de 9:00 a 16:00 h</div>
+          <div style="margin-top:4px"><strong>Teléfono:</strong> <a href="tel:+525556778777">55 5677 8777</a></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 6px">Pre-Agendado de Trámite Notarial</h3>
+        <label>Trámite que necesita</label>
+        <select id="tr" onchange="calc()">
+          <option value="Compraventa / Escrituración de inmueble">Compraventa / Escrituración</option>
+          <option value="Testamento o Sucesión">Testamento o Sucesión</option>
+          <option value="Otorgamiento o Revocación de Poder">Poderes notariales</option>
+          <option value="Constitución de sociedad / Actas">Corporativo / Sociedades</option>
+          <option value="Cancelación de hipoteca / Otro">Cancelación de hipoteca / Otro</option>
+        </select>
+        <label>Municipio / Alcaldía</label>
+        <input id="al" value="Álvaro Obregón, CDMX" oninput="calc()" />
+        <div class="est" id="est"></div>
+        <button class="btn" style="width:100%" onclick="goWA()">Solicitar Cita por WhatsApp →</button>
+        <a class="btn btn-sec" style="width:100%" href="tel:+525556778777">Llamar en 1 toque: 55 5677 8777</a>
+      </div>
+    </section>
+    <section class="grid">
+      <div class="card"><h3>Inmobiliario y Escrituras</h3><p style="margin:0;color:#52565E">Compraventas, donaciones, cancelación de hipoteca, fideicomisos y Jornada Notarial.</p></div>
+      <div class="card"><h3>Testamentos y Sucesiones</h3><p style="margin:0;color:#52565E">Testamentos, adjudicaciones por herencia y certeza jurídica familiar.</p></div>
+      <div class="card"><h3>Corporativo y Poderes</h3><p style="margin:0;color:#52565E">Constitución de sociedades, actas de asamblea y otorgamiento de poderes.</p></div>
+    </section>
+    <section class="card" style="border:2px solid #1E3A5F;margin-bottom:36px">
+      <h2 style="margin:0 0 8px">¿Equipo de Notaría 47? Activa este agendado móvil — $450 MXN pago único</h2>
+      <p style="margin:0 0 12px;color:#52565E">Su página actual en contacto.html no tiene botón de WhatsApp ni selector rápido por tipo de trámite para filtrar clientes desde celular. Pago único de $450 MXN por el código limpio listo para subir a notaria47cdmx.com.</p>
+      <a class="btn" href="https://paypal.me/rodocid/450MXN" target="_blank" rel="noopener" onclick="trk('paypal_click',{amount:'$450 MXN',pos:'bottom'})">Obtener Código — $450 MXN (PayPal) →</a>
+      <form onsubmit="rep(event)" style="margin-top:14px">
+        <label>Correo o WhatsApp</label><input id="oc" required placeholder="contacto@tunotaria.com" />
+        <label>ID de recibo PayPal o ajustes deseados</label><textarea id="om" rows="2" required placeholder="ID PayPal o cambios de teléfono/horario"></textarea>
+        <button class="btn" style="margin-top:10px" type="submit">Confirmar →</button>
+        <div id="ok" class="ok">✓ Recibido. Enviaremos el paquete completo listo para su servidor.</div>
+      </form>
+    </section>
+  </div>
+  <script>
+    const INBOX="https://webhook.site/1b4ca4f0-306d-4ddb-8dc0-8aa6511902c4", PROSPECT="notaria-47-cdmx";
+    const NT=new URLSearchParams(location.search).get("notrack")==="1";
+    function trk(ev,ex){if(NT)return;fetch(INBOX,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({event:ev,prospect:PROSPECT,ref:new URLSearchParams(location.search).get("ref")||"direct",ts:new Date().toISOString(),...(ex||{})}),keepalive:true}).catch(()=>{});}
+    function calc(){const t=document.getElementById("tr").value,a=document.getElementById("al").value;document.getElementById("est").innerHTML="<strong>Trámite:</strong> "+t+"<br><span style='color:#0F5132;font-size:12px'>✓ Atención en "+a+"</span>";return {t,a};}
+    function goWA(){const r=calc();trk("demo_widget_interact",{widget:"notary_triage",...r});window.open("https://wa.me/525556778777?text="+encodeURIComponent("Hola Notaría 47 de la CDMX, requiero cita para "+r.t+" ("+r.a+")."),"_blank");}
+    function rep(e){e.preventDefault();fetch(INBOX,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({event:"owner_reply_via_a",prospect:PROSPECT,contact:document.getElementById("oc").value.trim(),message:document.getElementById("om").value.trim(),ts:new Date().toISOString()}),keepalive:true}).catch(()=>{});document.getElementById("ok").style.display="block";e.target.reset();}
+    calc();trk("demo_view");
+  </script>
+</body>
+</html>
