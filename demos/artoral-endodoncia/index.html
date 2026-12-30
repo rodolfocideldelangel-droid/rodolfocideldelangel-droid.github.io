@@ -1,13 +1,183 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Demo: botón WhatsApp para Clínica Art Oral Endodoncia</title>
-<style>body{font-family:system-ui,sans-serif;margin:0;background:#f4f7fb;color:#12263a}header{background:#0b5cab;color:#fff;padding:18px}main{max-width:640px;margin:auto;padding:18px}.card{background:#fff;border-radius:12px;padding:18px;margin:14px 0;box-shadow:0 2px 8px #0002}input,textarea{width:100%;padding:10px;margin:6px 0;box-sizing:border-box}button,.b{background:#25d366;color:#fff;border:0;padding:12px 16px;border-radius:8px;font-weight:700;text-decoration:none;display:inline-block;cursor:pointer}.pay{background:#0b5cab}</style></head><body>
-<header><b>Demo preparada para Clínica Art Oral Endodoncia</b><br><small>Endodoncia</small></header><main>
-<div class="card"><h3>Problema detectado</h3><p>Su contacto depende de un formulario; no hay botón de WhatsApp para agendar citas rápido desde el móvil.</p></div>
-<div class="card"><h3>Solución: contacto en 1 toque por WhatsApp</h3><p>Escribe un mensaje y se abre WhatsApp con el texto listo (pon aquí tu número real).</p>
-<input id="num" placeholder="Número WhatsApp, ej. 5215512345678"><input id="nom" placeholder="Nombre del paciente/cliente"><textarea id="msg" rows="3" placeholder="¿En qué podemos ayudarte?"></textarea>
-<button onclick="go()">Enviar por WhatsApp</button></div>
-<div class="card"><h3>¿Te sirve? Código completo + instalación</h3><p>Archivo listo para pegar en tu sitio, con tu número y colores.</p>
-<a class="b pay" target="_blank" rel="noopener" href="https://paypal.me/rodocid/450MXN" onclick="t('paypal_click',{amount:'450MXN'})">Obtener código — $450 MXN (PayPal)</a></div>
-<div class="card"><small>Demo de QuoteFlow Studio (Rodolfo Cid). Responde al correo rodolfocideldelangel@gmail.com para ajustes.</small></div></main>
-<script>const Q=new URLSearchParams(location.search);function t(e,d){if(Q.get('notrack'))return;try{fetch("https://webhook.site/1b4ca4f0-306d-4ddb-8dc0-8aa6511902c4",{method:"POST",mode:"cors",headers:{"Content-Type":"application/json"},body:JSON.stringify({event:e,demo:"artoral-endodoncia",ts:new Date().toISOString(),...d})})}catch(x){}}
-function go(){const n=document.getElementById('num').value.replace(/\D/g,'');const m=encodeURIComponent((document.getElementById('nom').value?document.getElementById('nom').value+': ':'')+document.getElementById('msg').value);t('wa_widget_try',{});window.open('https://wa.me/'+n+'?text='+m,'_blank')}
-t('demo_view',{});</script></body></html>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clínica Dental Art Oral | Endodoncia y Especialidades Odontológicas en Los Reyes</title>
+  <meta name="description" content="Clínica de Especialidades Dentales Art Oral en Los Reyes Centro. Endodoncia, implantes dentales, ortodoncia y odontopediatría. Citas al 55 3456-3434." />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
+  <style>
+    :root { --bg:#FAF9F6; --surface:#FFFFFF; --ink:#141517; --muted:#52565E; --line:#E5E2DC; --accent:#0B5CAB; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:'Plus Jakarta Sans',system-ui,sans-serif; line-height:1.6; }
+    .owner-bar { background:#141517; color:#F8FAFC; padding:11px 18px; font-size:13px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
+    .owner-bar-badges { font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#A7F3D0; }
+    .pay-pill { background:#10B981; color:#06281E; font-weight:800; text-decoration:none; padding:7px 14px; border-radius:7px; font-size:12.5px; }
+    .ask-pill { background:transparent; color:#E2E8F0; border:1px solid #475569; padding:6px 12px; border-radius:7px; font-size:12px; text-decoration:none; }
+    .wrap { max-width:1080px; margin:0 auto; padding:0 20px; }
+    header { padding:20px 0; border-bottom:1px solid var(--line); display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; }
+    .brand-title { font-weight:800; font-size:1.14rem; letter-spacing:-0.02em; }
+    .meta-line { font-size:0.84rem; color:var(--muted); }
+    .hero { padding:46px 0 34px; display:grid; grid-template-columns:1.18fr 0.92fr; gap:34px; align-items:start; }
+    @media (max-width:860px) { .hero { grid-template-columns:1fr; padding:28px 0; } }
+    h1 { font-size:clamp(1.9rem,3.7vw,2.75rem); line-height:1.14; letter-spacing:-0.03em; margin:0 0 14px; font-weight:800; }
+    .sub { font-size:1.05rem; color:var(--muted); margin:0 0 22px; }
+    .info-strip { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:16px 18px; font-size:0.9rem; }
+    .tool-card { background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:24px; box-shadow:0 14px 34px rgba(20,21,23,0.07); }
+    .tool-card h3 { margin:0 0 6px; font-size:1.14rem; }
+    label { display:block; font-size:0.78rem; font-weight:700; color:var(--muted); margin:10px 0 4px; }
+    input, select, textarea { width:100%; padding:10px 12px; border:1px solid #CFCBC4; border-radius:8px; font:inherit; font-size:0.92rem; }
+    .est-box { background:#F3F2EE; border:1px solid var(--line); border-radius:10px; padding:12px 14px; margin:12px 0; font-size:0.89rem; }
+    .cta-btn { display:inline-flex; justify-content:center; align-items:center; background:var(--accent); color:#fff; text-decoration:none; border:none; padding:12px 18px; border-radius:9px; font-weight:700; font-size:0.95rem; cursor:pointer; }
+    .sec-btn { display:inline-flex; justify-content:center; align-items:center; margin-top:8px; background:#EFECE6; color:var(--ink); text-decoration:none; padding:10px 16px; border-radius:9px; font-weight:700; font-size:0.9rem; }
+    .full { width:100%; }
+    .svc-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px; padding:20px 0 48px; }
+    .svc-card { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:22px; }
+    .svc-card h3 { margin:0 0 8px; font-size:1.05rem; }
+    .svc-card p { margin:0; color:var(--muted); font-size:0.92rem; }
+    .owner-checkout { background:var(--surface); border:2px solid var(--accent); border-radius:16px; padding:28px; margin:12px 0 56px; display:grid; grid-template-columns:1.15fr 0.85fr; gap:24px; }
+    @media (max-width:860px) { .owner-checkout { grid-template-columns:1fr; } }
+    .ok-msg { display:none; margin-top:10px; padding:10px 12px; background:#E6F4EA; color:#0F5132; border-radius:8px; font-weight:600; font-size:0.88rem; }
+  </style>
+</head>
+<body>
+  <div class="owner-bar">
+    <div>
+      <strong style="margin-right:10px">DEMO VIVA CREADA PARA CLÍNICA DENTAL ART ORAL</strong>
+      <span class="owner-bar-badges">✓ Título corregido (DENTAL) • ✓ Agendado Móvil de Citas y Urgencias Endodónticas a WhatsApp</span>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <a href="https://paypal.me/rodocid/450MXN" target="_blank" rel="noopener" class="pay-pill" onclick="trackEvent('paypal_click',{amount:'$450 MXN',pos:'top'})">Activar Sitio Completo — $450 MXN (PayPal) →</a>
+      <a href="#owner-activate" class="ask-pill">Dudas / Ajustes</a>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="brand-title">Clínica Dental Art Oral</div>
+        <div class="meta-line">Av. Texcoco esq. Calle 9, Col. Los Reyes Centro • L-S 9:00 a 19:00 hrs</div>
+      </div>
+      <a href="tel:+525534563434" class="cta-btn">Llamar: 55 3456-3434</a>
+    </header>
+
+    <section class="hero">
+      <div>
+        <h1>Especialistas Odontológicos y Endodoncia sin Dolor con Atención Inmediata.</h1>
+        <p class="sub">Salvamos piezas dentales con endodoncia avanzada, implantes, ortodoncia, periodoncia y odontopediatría. Selecciona tu tratamiento abajo para agendar cita desde tu celular.</p>
+        <div class="info-strip">
+          <div style="margin-top:0"><strong>Ubicación:</strong> Av. Texcoco esquina Calle 9, Col. Los Reyes Centro, C.P. 56400.</div>
+          <div style="margin-top:6px"><strong>Horario Corrido:</strong> Lunes a Sábado de 09:00 a 19:00 hrs.</div>
+          <div style="margin-top:6px"><strong>Citas y Urgencias:</strong> 55 3456-3434 • contacto@artoral.com.mx</div>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <h3>Agendado Rápido de Valoración Dental</h3>
+        <p style="margin:0 0 12px;font-size:0.86rem;color:var(--muted)">Elige la especialidad e indica si presentas dolor agudo para priorizar tu cita.</p>
+        <label>Especialidad Requerida</label>
+        <select id="w-tipo" onchange="updateWidget()">
+          <option value="Endodoncia (valoración prioritaria)">Endodoncia / Dolor o Sensibilidad Aguda</option>
+          <option value="Implante Dental y Rehabilitación">Implante Dental y Rehabilitación</option>
+          <option value="Ortodoncia y Estética Dental">Ortodoncia / Estética Dental</option>
+          <option value="Odontopediatría / Consulta General">Odontopediatría / Odontología General</option>
+        </select>
+        <label>Pacientes a Valorar en la Cita</label>
+        <input type="number" id="w-num" value="1" min="1" max="5000" step="1" oninput="updateWidget()" />
+        <div class="est-box" id="w-out"></div>
+        <button type="button" class="cta-btn full" onclick="sendWA()">Agendar Cita por WhatsApp →</button>
+        <a href="tel:+525534563434" class="sec-btn full">Marcar en 1 toque: 55 3456-3434</a>
+      </div>
+    </section>
+
+    <section class="svc-grid">
+      <div class="svc-card"><h3>Endodoncia y Control de Dolor</h3><p>Diagnóstico preciso y tratamiento de conductos con especialistas para conservar tu diente natural y eliminar infección o dolor desde la primera sesión.</p></div>
+      <div class="svc-card"><h3>Implantes, Periodoncia y Estética</h3><p>Rehabilitación fija, salud gingival, diseño de sonrisa y prótesis con materiales biocompatibles de alta durabilidad.</p></div>
+      <div class="svc-card"><h3>Ortodoncia y Odontopediatría</h3><p>Atención integral para niños, adolescentes y adultos en un ambiente cálido de lunes a sábado hasta las 19:00 hrs.</p></div>
+    </section>
+
+    <section id="owner-activate" class="owner-checkout">
+      <div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;color:var(--accent)">ENTREGA DE CÓDIGO COMPLETO • PAGO ÚNICO $450 MXN</div>
+        <h2 style="margin:6px 0 10px;font-size:1.42rem">¿Titular de Clínica Dental Art Oral? Activa esta versión móvil hoy</h2>
+        <p style="margin:0 0 18px;color:var(--muted);font-size:0.95rem">Detectamos que su página actual de contacto muestra el error ortográfico "CLINICA DELTAL" en el título del navegador/Google y depende de un formulario tradicional sin agendado rápido a WhatsApp. Construimos esta versión móvil corregida con selector de especialidades y citas en 1 toque. Por un pago único de $450 MXN (sin rentas mensuales) entregamos el código completo listo para subir a artoral.com.mx.</p>
+        <a href="https://paypal.me/rodocid/450MXN" target="_blank" rel="noopener" class="cta-btn" onclick="trackEvent('paypal_click',{amount:'$450 MXN',pos:'bottom'})">Activar Código Completo — $450 MXN (PayPal) →</a>
+      </div>
+      <form onsubmit="submitOwnerReply(event)">
+        <h3 style="margin:0 0 6px;font-size:1.02rem">Confirmar Recibo PayPal o Solicitar Ajustes</h3>
+        <label>Correo o WhatsApp de Contacto</label>
+        <input type="text" id="ow-contact" required placeholder="contacto@artoral.com.mx / 55 3456-3434" />
+        <label>ID de Recibo PayPal o Ajustes Deseados</label>
+        <textarea id="ow-msg" rows="2" required placeholder="Ej. Pago realizado (ID...) o ajustar teléfono de WhatsApp"></textarea>
+        <button type="submit" class="cta-btn full" style="margin-top:10px">Enviar Instrucciones →</button>
+        <div id="ow-ok" class="ok-msg">✓ Recibido. Enviaremos el paquete completo listo para su servidor de inmediato.</div>
+      </form>
+    </section>
+  </div>
+
+  <script>
+    const INBOX = "https://webhook.site/1b4ca4f0-306d-4ddb-8dc0-8aa6511902c4";
+    const PROSPECT = "artoral-endodoncia";
+    const NO_TRACK = new URLSearchParams(window.location.search).get("notrack") === "1";
+
+    function updateWidget() {
+      const tipo = document.getElementById("w-tipo").value;
+      const n = parseInt(document.getElementById("w-num").value, 10) || 1;
+      const note = '✓ Horario disponible Lunes a Sábado 9:00 a 19:00 hrs en Clínica Art Oral (Los Reyes Centro)';
+      document.getElementById("w-out").innerHTML =
+        '<strong>Resumen:</strong> ' + tipo + ' (' + n.toLocaleString('es-MX') + ' paciente(s))<br>' +
+        '<span style="font-size:12px;color:#0F5132">' + note + '</span>';
+      return { tipo, n };
+    }
+
+    function sendWA() {
+      const r = updateWidget();
+      const tipo = r.tipo;
+      const n = r.n;
+      trackEvent("demo_widget_interact", { widget: "lead_qualifier", tipo, n });
+      const msg = 'Hola Clínica Dental Art Oral, me gustaría agendar cita para ' + tipo + ' (' + n + ' paciente).';
+      window.open("https://wa.me/525534563434?text=" + encodeURIComponent(msg), "_blank");
+    }
+
+    function trackEvent(eventName, extra) {
+      if (NO_TRACK) return;
+      fetch(INBOX, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          event: eventName,
+          prospect: PROSPECT,
+          ref: new URLSearchParams(window.location.search).get("ref") || "direct",
+          referrer: document.referrer || "direct",
+          ts: new Date().toISOString(),
+          ...(extra || {})
+        }),
+        keepalive: true
+      }).catch(() => {});
+    }
+
+    function submitOwnerReply(e) {
+      e.preventDefault();
+      fetch(INBOX, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          event: "owner_reply_via_a",
+          prospect: PROSPECT,
+          contact: document.getElementById("ow-contact").value.trim(),
+          message: document.getElementById("ow-msg").value.trim(),
+          ts: new Date().toISOString()
+        }),
+        keepalive: true
+      }).catch(() => {});
+      document.getElementById("ow-ok").style.display = "block";
+      e.target.reset();
+    }
+
+    updateWidget();
+    trackEvent("demo_view");
+  </script>
+</body>
+</html>
