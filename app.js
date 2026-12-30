@@ -1,6 +1,6 @@
 /* QuoteFlow & Express Web Studio — Client Logic + Real-Time CORS Telemetry */
 (function () {
-  const INBOX_ENDPOINT = "https://webhook.site/1b4ca4f0-306d-4ddb-8dc0-8aa6511902c4";
+  const INBOX_ENDPOINT = "https://webhook.site/58199e81-ba14-4e01-b31b-8f8ef10b3bd5";
   const params = new URLSearchParams(window.location.search);
   const NO_TRACK = params.get("notrack") === "1";
   const REF_TAG = params.get("ref") || "organic";
@@ -18,7 +18,7 @@
     });
     return fetch(INBOX_ENDPOINT, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      
       body,
       keepalive: true
     }).catch(() => {});
@@ -325,6 +325,6 @@
     });
     setLanguage(currentLang);
     updateWidgetSnippet();
-    sendTelemetry("store_view", {});
+    // store_view disabled to preserve 50-event quota for real leads/clicks
   });
 })();

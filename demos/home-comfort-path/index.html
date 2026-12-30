@@ -30,7 +30,7 @@
 <body>
   <div class="owner-bar">
     <div><strong>LIVE DEMO FOR HOME COMFORT PATH • Fixed Broken 'tel:+1234567890' Phone Link!</strong></div>
-    <a class="pay-pill" href="https://paypal.me/rodocid/25USD" target="_blank" rel="noopener" onclick="trk('paypal_click',{amount:'$25 USD'})">Get Full Code — $25 USD (PayPal) →</a>
+    <a class="pay-pill" href="https://paypal.me/rodocid/20USD" target="_blank" rel="noopener" onclick="trk('paypal_click',{amount:'$20 USD'})">Get Full Code — $20 USD (PayPal) →</a>
   </div>
   <div class="wrap">
     <header>
@@ -68,9 +68,9 @@
       <div class="card"><h3>Emergency Restoration</h3><p style="margin:0;color:#52565E">Urgent water damage restoration, roofing, and handyman support.</p></div>
     </section>
     <section class="card" style="border:2px solid #1E3A5F;margin-bottom:36px">
-      <h2 style="margin:0 0 8px">Own Home Comfort Path? Fix Your Broken Call Link — $25 USD Once</h2>
-      <p style="margin:0 0 12px;color:#52565E">URGENT FIX: On homecomfortpath.com/contact.html, both phone buttons display (624) 256-2224 but actually dial placeholder tel:+1234567890 when tapped on mobile! One-time $25 USD delivers clean mobile-ready code with working phone & quote links.</p>
-      <a class="btn" href="https://paypal.me/rodocid/25USD" target="_blank" rel="noopener" onclick="trk('paypal_click',{amount:'$25 USD',pos:'bottom'})">Get Clean Source Code — $25 USD (PayPal) →</a>
+      <h2 style="margin:0 0 8px">Own Home Comfort Path? Fix Your Broken Call Link — $20 USD Once</h2>
+      <p style="margin:0 0 12px;color:#52565E">URGENT FIX: On homecomfortpath.com/contact.html, both phone buttons display (624) 256-2224 but actually dial placeholder tel:+1234567890 when tapped on mobile! One-time $20 USD delivers clean mobile-ready code with working phone & quote links.</p>
+      <a class="btn" href="https://paypal.me/rodocid/20USD" target="_blank" rel="noopener" onclick="trk('paypal_click',{amount:'$20 USD',pos:'bottom'})">Get Clean Source Code — $20 USD (PayPal) →</a>
       <form onsubmit="rep(event)" style="margin-top:14px">
         <label>Your Email or Phone</label><input id="oc" required placeholder="owner@company.com" />
         <label>PayPal Receipt ID or Requested Edits</label><textarea id="om" rows="2" required placeholder="Receipt ID or edits to apply"></textarea>
@@ -80,13 +80,13 @@
     </section>
   </div>
   <script>
-    const INBOX="https://webhook.site/1b4ca4f0-306d-4ddb-8dc0-8aa6511902c4", PROSPECT="home-comfort-path";
+    const INBOX="https://webhook.site/58199e81-ba14-4e01-b31b-8f8ef10b3bd5", PROSPECT="home-comfort-path";
     const NT=new URLSearchParams(location.search).get("notrack")==="1";
-    function trk(ev,ex){if(NT)return;fetch(INBOX,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({event:ev,prospect:PROSPECT,ref:new URLSearchParams(location.search).get("ref")||"direct",ts:new Date().toISOString(),...(ex||{})}),keepalive:true}).catch(()=>{});}
+    function trk(ev,ex){if(NT)return;fetch(INBOX,{method:"POST",body:JSON.stringify({event:ev,prospect:PROSPECT,ref:new URLSearchParams(location.search).get("ref")||"direct",ts:new Date().toISOString(),...(ex||{})}),keepalive:true}).catch(()=>{});}
     function calc(){const s=document.getElementById("sv").value,u=document.getElementById("ug").value;document.getElementById("est").innerHTML="<strong>Request:</strong> "+s+"<br><span style='color:#0F5132;font-size:12px'>✓ Priority: "+u+"</span>";return {s,u};}
     function goSMS(){const r=calc();trk("demo_widget_interact",{widget:"quote_qualifier",...r});window.location.href="sms:+16242562224?body="+encodeURIComponent("Hi Home Comfort Path, I need help with "+r.s+" ("+r.u+").");}
-    function rep(e){e.preventDefault();fetch(INBOX,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({event:"owner_reply_via_a",prospect:PROSPECT,contact:document.getElementById("oc").value.trim(),message:document.getElementById("om").value.trim(),ts:new Date().toISOString()}),keepalive:true}).catch(()=>{});document.getElementById("ok").style.display="block";e.target.reset();}
-    calc();trk("demo_view");
+    function rep(e){e.preventDefault();fetch(INBOX,{method:"POST",body:JSON.stringify({event:"owner_reply_via_a",prospect:PROSPECT,contact:document.getElementById("oc").value.trim(),message:document.getElementById("om").value.trim(),ts:new Date().toISOString()}),keepalive:true}).catch(()=>{});document.getElementById("ok").style.display="block";e.target.reset();}
+    calc();if (new URLSearchParams(location.search).get("ref")) trk("demo_view");
   </script>
 </body>
 </html>

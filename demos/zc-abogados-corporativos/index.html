@@ -30,7 +30,7 @@
 <body>
   <div class="owner-bar">
     <div><strong>DEMO VIVA PARA Z&C ABOGADOS CORPORATIVOS (QRO / CDMX)</strong> • Teléfonos clicables, H1 SEO y Canalizador por Área</div>
-    <a class="pay-pill" href="https://paypal.me/rodocid/450MXN" target="_blank" rel="noopener" onclick="trk('paypal_click',{amount:'$450 MXN'})">Activar Código — $450 MXN (PayPal) →</a>
+    <a class="pay-pill" href="https://paypal.me/rodocid/400MXN" target="_blank" rel="noopener" onclick="trk('paypal_click',{amount:'$400 MXN'})">Activar Código — $400 MXN (PayPal) →</a>
   </div>
   <div class="wrap">
     <header>
@@ -72,9 +72,9 @@
       <div class="card"><h3>Corporativo y Societario</h3><p style="margin:0;color:var(--muted)">Contratos, gobierno corporativo y estructuración legal para empresas.</p></div>
     </section>
     <section class="card" style="border:2px solid var(--accent);margin-bottom:44px">
-      <h2 style="margin:0 0 8px">¿Socios de Z&C Abogados? Activa esta versión móvil — $450 MXN pago único</h2>
-      <p style="margin:0 0 14px;color:var(--muted)">En <code>contacto.html</code> los teléfonos de Querétaro y CDMX aparecen como texto plano sin enlace clicable en celular y falta encabezado H1 para SEO local. Pago único de $450 MXN por el código listo para su servidor.</p>
-      <a class="btn" href="https://paypal.me/rodocid/450MXN" target="_blank" rel="noopener" onclick="trk('paypal_click',{amount:'$450 MXN',pos:'bottom'})">Obtener Código Completo — $450 MXN (PayPal) →</a>
+      <h2 style="margin:0 0 8px">¿Socios de Z&C Abogados? Activa esta versión móvil — $400 MXN pago único</h2>
+      <p style="margin:0 0 14px;color:var(--muted)">En <code>contacto.html</code> los teléfonos de Querétaro y CDMX aparecen como texto plano sin enlace clicable en celular y falta encabezado H1 para SEO local. Pago único de $400 MXN por el código listo para su servidor.</p>
+      <a class="btn" href="https://paypal.me/rodocid/400MXN" target="_blank" rel="noopener" onclick="trk('paypal_click',{amount:'$400 MXN',pos:'bottom'})">Obtener Código Completo — $400 MXN (PayPal) →</a>
       <form onsubmit="rep(event)" style="margin-top:16px">
         <label>Correo o WhatsApp</label><input id="oc" required placeholder="contacto@zcabogadoscorporativos.com" />
         <label>ID de Recibo PayPal o Ajustes</label><textarea id="om" rows="2" required placeholder="ID PayPal o cambios requeridos"></textarea>
@@ -84,13 +84,13 @@
     </section>
   </div>
   <script>
-    const INBOX="https://webhook.site/1b4ca4f0-306d-4ddb-8dc0-8aa6511902c4", PROSPECT="zc-abogados-corporativos";
+    const INBOX="https://webhook.site/58199e81-ba14-4e01-b31b-8f8ef10b3bd5", PROSPECT="zc-abogados-corporativos";
     const NT=new URLSearchParams(location.search).get("notrack")==="1";
-    function trk(ev,ex){if(NT)return;fetch(INBOX,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({event:ev,prospect:PROSPECT,ref:new URLSearchParams(location.search).get("ref")||"direct",ts:new Date().toISOString(),...(ex||{})}),keepalive:true}).catch(()=>{});}
+    function trk(ev,ex){if(NT)return;fetch(INBOX,{method:"POST",body:JSON.stringify({event:ev,prospect:PROSPECT,ref:new URLSearchParams(location.search).get("ref")||"direct",ts:new Date().toISOString(),...(ex||{})}),keepalive:true}).catch(()=>{});}
     function calc(){const a=document.getElementById("ar").value,sel=document.getElementById("sd"),s=sel.value,tel=sel.options[sel.selectedIndex].dataset.tel;document.getElementById("est").innerHTML="<strong>Consulta:</strong> "+a+" — Sede "+s;document.getElementById("tbtn").href="tel:"+tel;document.getElementById("tbtn").textContent="Llamar a "+s+": "+tel.replace("+52","");return {a,s,tel};}
     function goWA(){const r=calc();trk("demo_widget_interact",{widget:"legal_triage",...r});window.open("https://wa.me/"+r.tel.replace("+","")+"?text="+encodeURIComponent("Hola Z&C Abogados ("+r.s+"), requiero asesoría en "+r.a+"."),"_blank");}
-    function rep(e){e.preventDefault();fetch(INBOX,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({event:"owner_reply_via_a",prospect:PROSPECT,contact:document.getElementById("oc").value.trim(),message:document.getElementById("om").value.trim(),ts:new Date().toISOString()}),keepalive:true}).catch(()=>{});document.getElementById("ok").style.display="block";e.target.reset();}
-    calc();trk("demo_view");
+    function rep(e){e.preventDefault();fetch(INBOX,{method:"POST",body:JSON.stringify({event:"owner_reply_via_a",prospect:PROSPECT,contact:document.getElementById("oc").value.trim(),message:document.getElementById("om").value.trim(),ts:new Date().toISOString()}),keepalive:true}).catch(()=>{});document.getElementById("ok").style.display="block";e.target.reset();}
+    calc();if (new URLSearchParams(location.search).get("ref")) trk("demo_view");
   </script>
 </body>
 </html>

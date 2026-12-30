@@ -30,7 +30,7 @@
 <body>
   <div class="owner-bar">
     <div><strong>DEMO VIVA PARA DESPACHO CONTABLE SI2000 (CDMX)</strong> • Corregido el texto "Calle Ejemplo 123" + Cotizador Contable</div>
-    <a class="pay-pill" href="https://paypal.me/rodocid/450MXN" target="_blank" rel="noopener" onclick="trk('paypal_click',{amount:'$450 MXN'})">Activar Versión Lista — $450 MXN →</a>
+    <a class="pay-pill" href="https://paypal.me/rodocid/400MXN" target="_blank" rel="noopener" onclick="trk('paypal_click',{amount:'$400 MXN'})">Activar Versión Lista — $400 MXN →</a>
   </div>
   <div class="wrap">
     <header>
@@ -72,9 +72,9 @@
       <div class="card"><h3>Facturación CFDI 4.0</h3><p style="margin:0;color:#52565E">Emisión ágil de facturas, complementos de pago y soporte continuo.</p></div>
     </section>
     <section class="card" style="border:2px solid #0F4C5C;margin-bottom:36px">
-      <h2 style="margin:0 0 8px">¿Titular de SI2000? Activa esta versión limpia — $450 MXN pago único</h2>
-      <p style="margin:0 0 12px;color:#52565E">En <code>si2000.com.mx/contacto.html</code> quedó visible la dirección de prueba <em>"Calle Ejemplo 123, C.P. 00000"</em>. Esta vista quita ese texto y suma un pre-cotizador móvil conectado a WhatsApp. Pago único de $450 MXN por el código listo para su servidor.</p>
-      <a class="btn" href="https://paypal.me/rodocid/450MXN" target="_blank" rel="noopener" onclick="trk('paypal_click',{amount:'$450 MXN',pos:'bottom'})">Obtener Código — $450 MXN (PayPal) →</a>
+      <h2 style="margin:0 0 8px">¿Titular de SI2000? Activa esta versión limpia — $400 MXN pago único</h2>
+      <p style="margin:0 0 12px;color:#52565E">En <code>si2000.com.mx/contacto.html</code> quedó visible la dirección de prueba <em>"Calle Ejemplo 123, C.P. 00000"</em>. Esta vista quita ese texto y suma un pre-cotizador móvil conectado a WhatsApp. Pago único de $400 MXN por el código listo para su servidor.</p>
+      <a class="btn" href="https://paypal.me/rodocid/400MXN" target="_blank" rel="noopener" onclick="trk('paypal_click',{amount:'$400 MXN',pos:'bottom'})">Obtener Código — $400 MXN (PayPal) →</a>
       <form onsubmit="rep(event)" style="margin-top:14px">
         <label>Correo o WhatsApp</label><input id="oc" required placeholder="contacto@si2000.com.mx" />
         <label>ID de recibo PayPal o dirección real a poner</label><textarea id="om" rows="2" required placeholder="ID PayPal + su dirección real"></textarea>
@@ -84,13 +84,13 @@
     </section>
   </div>
   <script>
-    const INBOX="https://webhook.site/1b4ca4f0-306d-4ddb-8dc0-8aa6511902c4", PROSPECT="si2000-despacho-contable";
+    const INBOX="https://webhook.site/58199e81-ba14-4e01-b31b-8f8ef10b3bd5", PROSPECT="si2000-despacho-contable";
     const NT=new URLSearchParams(location.search).get("notrack")==="1";
-    function trk(ev,ex){if(NT)return;fetch(INBOX,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({event:ev,prospect:PROSPECT,ref:new URLSearchParams(location.search).get("ref")||"direct",ts:new Date().toISOString(),...(ex||{})}),keepalive:true}).catch(()=>{});}
+    function trk(ev,ex){if(NT)return;fetch(INBOX,{method:"POST",body:JSON.stringify({event:ev,prospect:PROSPECT,ref:new URLSearchParams(location.search).get("ref")||"direct",ts:new Date().toISOString(),...(ex||{})}),keepalive:true}).catch(()=>{});}
     function calc(){const s=document.getElementById("sv").value,r=document.getElementById("rg").value;document.getElementById("est").innerHTML="<strong>Consulta:</strong> "+s+" ("+r+")<br><span style='color:#0F5132;font-size:12px'>✓ Asesoría inicial gratuita • Respuesta en &lt;24h hábiles</span>";return {s,r};}
     function goWA(){const r=calc();trk("demo_widget_interact",{widget:"accounting_qualifier",...r});window.open("https://wa.me/525518660881?text="+encodeURIComponent("Hola SI2000, quiero cotizar "+r.s+" para "+r.r+"."),"_blank");}
-    function rep(e){e.preventDefault();fetch(INBOX,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({event:"owner_reply_via_a",prospect:PROSPECT,contact:document.getElementById("oc").value.trim(),message:document.getElementById("om").value.trim(),ts:new Date().toISOString()}),keepalive:true}).catch(()=>{});document.getElementById("ok").style.display="block";e.target.reset();}
-    calc();trk("demo_view");
+    function rep(e){e.preventDefault();fetch(INBOX,{method:"POST",body:JSON.stringify({event:"owner_reply_via_a",prospect:PROSPECT,contact:document.getElementById("oc").value.trim(),message:document.getElementById("om").value.trim(),ts:new Date().toISOString()}),keepalive:true}).catch(()=>{});document.getElementById("ok").style.display="block";e.target.reset();}
+    calc();if (new URLSearchParams(location.search).get("ref")) trk("demo_view");
   </script>
 </body>
 </html>

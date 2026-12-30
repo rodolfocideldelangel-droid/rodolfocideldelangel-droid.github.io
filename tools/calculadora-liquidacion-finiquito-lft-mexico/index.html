@@ -78,13 +78,13 @@
     </div>
   </div>
   <script>
-    const INBOX = "https://webhook.site/1b4ca4f0-306d-4ddb-8dc0-8aa6511902c4";
+    const INBOX = "https://webhook.site/58199e81-ba14-4e01-b31b-8f8ef10b3bd5";
     const NO_TRACK = new URLSearchParams(location.search).get("notrack") === "1";
     function trk(ev, extra) {
       if (NO_TRACK) return;
       fetch(INBOX, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        
         body: JSON.stringify({ event: ev, page: "tool_lft_mexico", referrer: document.referrer || "direct", ts: new Date().toISOString(), ...(extra || {}) }),
         keepalive: true
       }).catch(() => {});
@@ -111,7 +111,7 @@
       e.preventDefault();
       fetch(INBOX, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        
         body: JSON.stringify({
           event: "payment_claim",
           product: "lft_widget_pro",
@@ -125,7 +125,7 @@
       e.target.reset();
     }
     calcLFT();
-    trk("store_view", { subpage: "lft_calculator" });
+    // store_view disabled
   </script>
 </body>
 </html>

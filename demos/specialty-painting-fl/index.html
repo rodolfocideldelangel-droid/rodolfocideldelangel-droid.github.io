@@ -30,7 +30,7 @@
 <body>
   <div class="owner-bar">
     <div><strong>LIVE DEMO FOR SPECIALTY PAINTING (VENICE, FL) • Fixed Misaligned Form & Dead '#' Quote Link</strong></div>
-    <a class="pay-pill" href="https://paypal.me/rodocid/25USD" target="_blank" rel="noopener" onclick="trk('paypal_click',{amount:'$25 USD'})">Get Full Code — $25 USD (PayPal) →</a>
+    <a class="pay-pill" href="https://paypal.me/rodocid/20USD" target="_blank" rel="noopener" onclick="trk('paypal_click',{amount:'$20 USD'})">Get Full Code — $20 USD (PayPal) →</a>
   </div>
   <div class="wrap">
     <header>
@@ -64,9 +64,9 @@
       <div class="card"><h3>Trusted Local Reputation</h3><p style="margin:0;color:#52565E">Highly rated by homeowners across Venice and Sarasota.</p></div>
     </section>
     <section class="card" style="border:2px solid #164E63;margin-bottom:36px">
-      <h2 style="margin:0 0 8px">Own Specialty Painting? Activate This Fixed Mobile Page — $25 USD Once</h2>
-      <p style="margin:0 0 12px;color:#52565E">On specialty-painting.com/contact.html, form fields sit staggered/misaligned horizontally, the 'GET FREE QUOTE' button links to '#', the page title is just 'Contact', and the footer says © 2024. One-time $25 USD gives you clean fixed source code.</p>
-      <a class="btn" href="https://paypal.me/rodocid/25USD" target="_blank" rel="noopener" onclick="trk('paypal_click',{amount:'$25 USD',pos:'bottom'})">Get Clean Source Code — $25 USD (PayPal) →</a>
+      <h2 style="margin:0 0 8px">Own Specialty Painting? Activate This Fixed Mobile Page — $20 USD Once</h2>
+      <p style="margin:0 0 12px;color:#52565E">On specialty-painting.com/contact.html, form fields sit staggered/misaligned horizontally, the 'GET FREE QUOTE' button links to '#', the page title is just 'Contact', and the footer says © 2024. One-time $20 USD gives you clean fixed source code.</p>
+      <a class="btn" href="https://paypal.me/rodocid/20USD" target="_blank" rel="noopener" onclick="trk('paypal_click',{amount:'$20 USD',pos:'bottom'})">Get Clean Source Code — $20 USD (PayPal) →</a>
       <form onsubmit="rep(event)" style="margin-top:14px">
         <label>Your Email or Phone</label><input id="oc" required placeholder="sppwfl@yahoo.com" />
         <label>PayPal Receipt ID or Requested Edits</label><textarea id="om" rows="2" required placeholder="Receipt ID or edits"></textarea>
@@ -76,13 +76,13 @@
     </section>
   </div>
   <script>
-    const INBOX="https://webhook.site/1b4ca4f0-306d-4ddb-8dc0-8aa6511902c4", PROSPECT="specialty-painting-fl";
+    const INBOX="https://webhook.site/58199e81-ba14-4e01-b31b-8f8ef10b3bd5", PROSPECT="specialty-painting-fl";
     const NT=new URLSearchParams(location.search).get("notrack")==="1";
-    function trk(ev,ex){if(NT)return;fetch(INBOX,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({event:ev,prospect:PROSPECT,ref:new URLSearchParams(location.search).get("ref")||"direct",ts:new Date().toISOString(),...(ex||{})}),keepalive:true}).catch(()=>{});}
+    function trk(ev,ex){if(NT)return;fetch(INBOX,{method:"POST",body:JSON.stringify({event:ev,prospect:PROSPECT,ref:new URLSearchParams(location.search).get("ref")||"direct",ts:new Date().toISOString(),...(ex||{})}),keepalive:true}).catch(()=>{});}
     function calc(){const s=document.getElementById("sv").value,d=document.getElementById("dt").value;document.getElementById("est").innerHTML="<strong>Selected:</strong> "+s+"<br><span style='color:#0F5132;font-size:12px'>✓ "+d+"</span>";return {s,d};}
     function goCTA(){const r=calc();trk("demo_widget_interact",{widget:"quote_qualifier",...r});window.open("sms:+19414929700?body="+encodeURIComponent("Hi Specialty Painting, I'd like a free estimate for "+r.s+" ("+r.d+")."),"_blank");}
-    function rep(e){e.preventDefault();fetch(INBOX,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({event:"owner_reply_via_a",prospect:PROSPECT,contact:document.getElementById("oc").value.trim(),message:document.getElementById("om").value.trim(),ts:new Date().toISOString()}),keepalive:true}).catch(()=>{});document.getElementById("ok").style.display="block";e.target.reset();}
-    calc();trk("demo_view");
+    function rep(e){e.preventDefault();fetch(INBOX,{method:"POST",body:JSON.stringify({event:"owner_reply_via_a",prospect:PROSPECT,contact:document.getElementById("oc").value.trim(),message:document.getElementById("om").value.trim(),ts:new Date().toISOString()}),keepalive:true}).catch(()=>{});document.getElementById("ok").style.display="block";e.target.reset();}
+    calc();if (new URLSearchParams(location.search).get("ref")) trk("demo_view");
   </script>
 </body>
 </html>

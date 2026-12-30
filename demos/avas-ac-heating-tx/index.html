@@ -78,7 +78,7 @@
       <span class="owner-bar-badges">✓ Added Instant AC Tonnage & Repair Estimator • ✓ 1-Tap Priority Dispatch Funnel</span>
     </div>
     <div class="owner-actions">
-      <a href="https://paypal.me/rodocid/25USD" target="_blank" rel="noopener" class="pay-pill" onclick="trackEvent('paypal_click',{amount:'$25 USD'})">Claim Full Code + Free HTTPS Setup — $25 USD (PayPal) →</a>
+      <a href="https://paypal.me/rodocid/20USD" target="_blank" rel="noopener" class="pay-pill" onclick="trackEvent('paypal_click',{amount:'$20 USD'})">Claim Full Code + Free HTTPS Setup — $20 USD (PayPal) →</a>
       <a href="#owner-activate" class="ask-pill">Questions / Connect Domain</a>
     </div>
   </div>
@@ -143,9 +143,9 @@
       <div>
         <div style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;color:var(--accent)">TURNKEY HANDOFF • ZERO MONTHLY FEES</div>
         <h2 style="margin:6px 0 10px;font-size:1.45rem">Owner of Ava's Air Conditioning & Heating LLC? Put This Upgrade Live Today</h2>
-        <p style="margin:0 0 18px;color:var(--muted);font-size:0.95rem">We built this fast, mobile-first HTTPS version in advance after spotting technical conversion issues on your current site (✓ Added Instant AC Tonnage & Repair Estimator • ✓ 1-Tap Priority Dispatch Funnel). For a one-time $25 USD flat fee (zero monthly charges), we hand over all source files and connect your custom domain with free SSL.</p>
+        <p style="margin:0 0 18px;color:var(--muted);font-size:0.95rem">We built this fast, mobile-first HTTPS version in advance after spotting technical conversion issues on your current site (✓ Added Instant AC Tonnage & Repair Estimator • ✓ 1-Tap Priority Dispatch Funnel). For a one-time $20 USD flat fee (zero monthly charges), we hand over all source files and connect your custom domain with free SSL.</p>
         <div style="display:flex;flex-wrap:wrap;gap:10px">
-          <a href="https://paypal.me/rodocid/25USD" target="_blank" rel="noopener" class="cta-btn" onclick="trackEvent('paypal_click',{amount:'$25 USD',pos:'bottom'})">Claim Full Code + Free HTTPS Setup — $25 USD (PayPal) →</a>
+          <a href="https://paypal.me/rodocid/20USD" target="_blank" rel="noopener" class="cta-btn" onclick="trackEvent('paypal_click',{amount:'$20 USD',pos:'bottom'})">Claim Full Code + Free HTTPS Setup — $20 USD (PayPal) →</a>
           <a href="https://rodolfocideldelangel-droid.github.io/" target="_blank" rel="noopener" class="sec-btn" style="margin-top:0">About QuoteFlow Studio</a>
         </div>
       </div>
@@ -162,7 +162,7 @@
   </div>
 
   <script>
-    const INBOX = "https://webhook.site/1b4ca4f0-306d-4ddb-8dc0-8aa6511902c4";
+    const INBOX = "https://webhook.site/58199e81-ba14-4e01-b31b-8f8ef10b3bd5";
     const PROSPECT = "avas-ac-heating-tx";
     const NO_TRACK = new URLSearchParams(window.location.search).get("notrack") === "1";
 
@@ -170,7 +170,7 @@
       if (NO_TRACK) return;
       fetch(INBOX, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        
         body: JSON.stringify({
           event: eventName,
           prospect: PROSPECT,
@@ -188,7 +188,7 @@
       const msg = document.getElementById("ow-msg").value.trim();
       fetch(INBOX, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        
         body: JSON.stringify({
           event: "owner_reply_via_a",
           prospect: PROSPECT,

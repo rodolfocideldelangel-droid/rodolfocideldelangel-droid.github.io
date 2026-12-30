@@ -30,7 +30,7 @@
 <body>
   <div class="owner-bar">
     <div><strong>LIVE DEMO FOR SERRANO SERVICES & CONSTRUCTION (HOUSTON, TX)</strong> • Fixed template title, H1 SEO & Instant Estimate Builder</div>
-    <a class="pay-pill" href="https://paypal.me/rodocid/25USD" target="_blank" rel="noopener" onclick="trk('paypal_click',{amount:'$25 USD'})">Get Full Code — $25 USD (PayPal) →</a>
+    <a class="pay-pill" href="https://paypal.me/rodocid/20USD" target="_blank" rel="noopener" onclick="trk('paypal_click',{amount:'$20 USD'})">Get Full Code — $20 USD (PayPal) →</a>
   </div>
   <div class="wrap">
     <header>
@@ -74,9 +74,9 @@
       <div class="card"><h3>Interiors, Bars & Stairs</h3><p style="margin:0;color:var(--muted)">Custom wine rooms, home bars, carpentry, and staircase remodeling.</p></div>
     </section>
     <section class="card" style="border:2px solid var(--accent);margin-bottom:44px">
-      <h2 style="margin:0 0 8px">Own Serrano Services & Construction? Activate This Page — $25 USD Once</h2>
-      <p style="margin:0 0 14px;color:var(--muted)">Your live contact page currently shows the unedited title <em>"Charles-Business-Consulting HTML Template"</em>, a visible <code>--&gt;</code> tag, and no estimate qualifier. One-time $25 USD delivers clean mobile-ready code for serranossc.com.</p>
-      <a class="btn" href="https://paypal.me/rodocid/25USD" target="_blank" rel="noopener" onclick="trk('paypal_click',{amount:'$25 USD',pos:'bottom'})">Get Full Code — $25 USD (PayPal) →</a>
+      <h2 style="margin:0 0 8px">Own Serrano Services & Construction? Activate This Page — $20 USD Once</h2>
+      <p style="margin:0 0 14px;color:var(--muted)">Your live contact page currently shows the unedited title <em>"Charles-Business-Consulting HTML Template"</em>, a visible <code>--&gt;</code> tag, and no estimate qualifier. One-time $20 USD delivers clean mobile-ready code for serranossc.com.</p>
+      <a class="btn" href="https://paypal.me/rodocid/20USD" target="_blank" rel="noopener" onclick="trk('paypal_click',{amount:'$20 USD',pos:'bottom'})">Get Full Code — $20 USD (PayPal) →</a>
       <form onsubmit="rep(event)" style="margin-top:16px">
         <label>Your Email or Phone</label><input id="oc" required placeholder="info@serranossc.com / (832)..." />
         <label>PayPal Receipt ID or Requested Edits</label><textarea id="om" rows="2" required placeholder="Receipt ID or address/phone changes"></textarea>
@@ -86,13 +86,13 @@
     </section>
   </div>
   <script>
-    const INBOX="https://webhook.site/1b4ca4f0-306d-4ddb-8dc0-8aa6511902c4", PROSPECT="serrano-services-construction";
+    const INBOX="https://webhook.site/58199e81-ba14-4e01-b31b-8f8ef10b3bd5", PROSPECT="serrano-services-construction";
     const NT=new URLSearchParams(location.search).get("notrack")==="1";
-    function trk(ev,ex){if(NT)return;fetch(INBOX,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({event:ev,prospect:PROSPECT,ref:new URLSearchParams(location.search).get("ref")||"direct",ts:new Date().toISOString(),...(ex||{})}),keepalive:true}).catch(()=>{});}
+    function trk(ev,ex){if(NT)return;fetch(INBOX,{method:"POST",body:JSON.stringify({event:ev,prospect:PROSPECT,ref:new URLSearchParams(location.search).get("ref")||"direct",ts:new Date().toISOString(),...(ex||{})}),keepalive:true}).catch(()=>{});}
     function calc(){const p=document.getElementById("pt").value,b=document.getElementById("bg").value;document.getElementById("est").innerHTML="<strong>Selected:</strong> "+p+" ("+b+")<br><span style='color:#0F5132;font-size:12px'>✓ Eligible for Free On-Site Estimate in Houston/Kingwood</span>";return {p,b};}
     function goWA(){const r=calc();trk("demo_widget_interact",{widget:"remodel_qualifier",...r});window.open("https://wa.me/18324521903?text="+encodeURIComponent("Hi Serrano Services, I want a free estimate for "+r.p+" (budget "+r.b+") in Houston."),"_blank");}
-    function rep(e){e.preventDefault();fetch(INBOX,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({event:"owner_reply_via_a",prospect:PROSPECT,contact:document.getElementById("oc").value.trim(),message:document.getElementById("om").value.trim(),ts:new Date().toISOString()}),keepalive:true}).catch(()=>{});document.getElementById("ok").style.display="block";e.target.reset();}
-    calc();trk("demo_view");
+    function rep(e){e.preventDefault();fetch(INBOX,{method:"POST",body:JSON.stringify({event:"owner_reply_via_a",prospect:PROSPECT,contact:document.getElementById("oc").value.trim(),message:document.getElementById("om").value.trim(),ts:new Date().toISOString()}),keepalive:true}).catch(()=>{});document.getElementById("ok").style.display="block";e.target.reset();}
+    calc();if (new URLSearchParams(location.search).get("ref")) trk("demo_view");
   </script>
 </body>
 </html>

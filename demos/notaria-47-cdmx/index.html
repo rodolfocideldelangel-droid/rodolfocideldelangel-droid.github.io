@@ -30,7 +30,7 @@
 <body>
   <div class="owner-bar">
     <div><strong>DEMO VIVA PARA NOTARÍA 47 CDMX (JARDINES DEL PEDREGAL) • Selector de Trámites + WhatsApp</strong></div>
-    <a class="pay-pill" href="https://paypal.me/rodocid/450MXN" target="_blank" rel="noopener" onclick="trk('paypal_click',{amount:'$450 MXN'})">Activar Versión Lista — $450 MXN →</a>
+    <a class="pay-pill" href="https://paypal.me/rodocid/400MXN" target="_blank" rel="noopener" onclick="trk('paypal_click',{amount:'$400 MXN'})">Activar Versión Lista — $400 MXN →</a>
   </div>
   <div class="wrap">
     <header>
@@ -70,9 +70,9 @@
       <div class="card"><h3>Corporativo y Poderes</h3><p style="margin:0;color:#52565E">Constitución de sociedades, actas de asamblea y otorgamiento de poderes.</p></div>
     </section>
     <section class="card" style="border:2px solid #1E3A5F;margin-bottom:36px">
-      <h2 style="margin:0 0 8px">¿Equipo de Notaría 47? Activa este agendado móvil — $450 MXN pago único</h2>
-      <p style="margin:0 0 12px;color:#52565E">Su página actual en contacto.html no tiene botón de WhatsApp ni selector rápido por tipo de trámite para filtrar clientes desde celular. Pago único de $450 MXN por el código limpio listo para subir a notaria47cdmx.com.</p>
-      <a class="btn" href="https://paypal.me/rodocid/450MXN" target="_blank" rel="noopener" onclick="trk('paypal_click',{amount:'$450 MXN',pos:'bottom'})">Obtener Código — $450 MXN (PayPal) →</a>
+      <h2 style="margin:0 0 8px">¿Equipo de Notaría 47? Activa este agendado móvil — $400 MXN pago único</h2>
+      <p style="margin:0 0 12px;color:#52565E">Su página actual en contacto.html no tiene botón de WhatsApp ni selector rápido por tipo de trámite para filtrar clientes desde celular. Pago único de $400 MXN por el código limpio listo para subir a notaria47cdmx.com.</p>
+      <a class="btn" href="https://paypal.me/rodocid/400MXN" target="_blank" rel="noopener" onclick="trk('paypal_click',{amount:'$400 MXN',pos:'bottom'})">Obtener Código — $400 MXN (PayPal) →</a>
       <form onsubmit="rep(event)" style="margin-top:14px">
         <label>Correo o WhatsApp</label><input id="oc" required placeholder="contacto@tunotaria.com" />
         <label>ID de recibo PayPal o ajustes deseados</label><textarea id="om" rows="2" required placeholder="ID PayPal o cambios de teléfono/horario"></textarea>
@@ -82,13 +82,13 @@
     </section>
   </div>
   <script>
-    const INBOX="https://webhook.site/1b4ca4f0-306d-4ddb-8dc0-8aa6511902c4", PROSPECT="notaria-47-cdmx";
+    const INBOX="https://webhook.site/58199e81-ba14-4e01-b31b-8f8ef10b3bd5", PROSPECT="notaria-47-cdmx";
     const NT=new URLSearchParams(location.search).get("notrack")==="1";
-    function trk(ev,ex){if(NT)return;fetch(INBOX,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({event:ev,prospect:PROSPECT,ref:new URLSearchParams(location.search).get("ref")||"direct",ts:new Date().toISOString(),...(ex||{})}),keepalive:true}).catch(()=>{});}
+    function trk(ev,ex){if(NT)return;fetch(INBOX,{method:"POST",body:JSON.stringify({event:ev,prospect:PROSPECT,ref:new URLSearchParams(location.search).get("ref")||"direct",ts:new Date().toISOString(),...(ex||{})}),keepalive:true}).catch(()=>{});}
     function calc(){const t=document.getElementById("tr").value,a=document.getElementById("al").value;document.getElementById("est").innerHTML="<strong>Trámite:</strong> "+t+"<br><span style='color:#0F5132;font-size:12px'>✓ Atención en "+a+"</span>";return {t,a};}
     function goWA(){const r=calc();trk("demo_widget_interact",{widget:"notary_triage",...r});window.open("https://wa.me/525556778777?text="+encodeURIComponent("Hola Notaría 47 de la CDMX, requiero cita para "+r.t+" ("+r.a+")."),"_blank");}
-    function rep(e){e.preventDefault();fetch(INBOX,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({event:"owner_reply_via_a",prospect:PROSPECT,contact:document.getElementById("oc").value.trim(),message:document.getElementById("om").value.trim(),ts:new Date().toISOString()}),keepalive:true}).catch(()=>{});document.getElementById("ok").style.display="block";e.target.reset();}
-    calc();trk("demo_view");
+    function rep(e){e.preventDefault();fetch(INBOX,{method:"POST",body:JSON.stringify({event:"owner_reply_via_a",prospect:PROSPECT,contact:document.getElementById("oc").value.trim(),message:document.getElementById("om").value.trim(),ts:new Date().toISOString()}),keepalive:true}).catch(()=>{});document.getElementById("ok").style.display="block";e.target.reset();}
+    calc();if (new URLSearchParams(location.search).get("ref")) trk("demo_view");
   </script>
 </body>
 </html>

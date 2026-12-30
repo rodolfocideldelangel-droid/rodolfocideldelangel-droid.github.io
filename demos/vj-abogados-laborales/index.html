@@ -78,7 +78,7 @@
       <span class="owner-bar-badges">✓ Eliminado 'correo@ejemplo.com' visible • ✓ Añadida Calculadora de Liquidación LFT + WhatsApp 1-Clic</span>
     </div>
     <div class="owner-actions">
-      <a href="https://paypal.me/rodocid/450MXN" target="_blank" rel="noopener" class="pay-pill" onclick="trackEvent('paypal_click',{amount:'$450 MXN'})">Activar sitio completo + HTTPS por $450 MXN (PayPal) →</a>
+      <a href="https://paypal.me/rodocid/400MXN" target="_blank" rel="noopener" class="pay-pill" onclick="trackEvent('paypal_click',{amount:'$400 MXN'})">Activar sitio completo + HTTPS por $400 MXN (PayPal) →</a>
       <a href="#owner-activate" class="ask-pill">Dudas / Enviar Dominio</a>
     </div>
   </div>
@@ -151,9 +151,9 @@
       <div>
         <div style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;color:var(--accent)">ENTREGA LLAVE EN MANO • CERO MENSUALIDADES</div>
         <h2 style="margin:6px 0 10px;font-size:1.45rem">¿Eres el titular de VJ Abogados Laborales — Monterrey? Activa esta versión hoy mismo</h2>
-        <p style="margin:0 0 18px;color:var(--muted);font-size:0.95rem">Construimos esta versión rápida y segura para corregir los detalles técnicos detectados en tu sitio actual (✓ Eliminado 'correo@ejemplo.com' visible • ✓ Añadida Calculadora de Liquidación LFT + WhatsApp 1-Clic). Por un pago único de $450 MXN (sin mensualidades) te entregamos el código fuente completo y dejamos configurado tu dominio con certificado SSL gratuito.</p>
+        <p style="margin:0 0 18px;color:var(--muted);font-size:0.95rem">Construimos esta versión rápida y segura para corregir los detalles técnicos detectados en tu sitio actual (✓ Eliminado 'correo@ejemplo.com' visible • ✓ Añadida Calculadora de Liquidación LFT + WhatsApp 1-Clic). Por un pago único de $400 MXN (sin mensualidades) te entregamos el código fuente completo y dejamos configurado tu dominio con certificado SSL gratuito.</p>
         <div style="display:flex;flex-wrap:wrap;gap:10px">
-          <a href="https://paypal.me/rodocid/450MXN" target="_blank" rel="noopener" class="cta-btn" onclick="trackEvent('paypal_click',{amount:'$450 MXN',pos:'bottom'})">Activar sitio completo + HTTPS por $450 MXN (PayPal) →</a>
+          <a href="https://paypal.me/rodocid/400MXN" target="_blank" rel="noopener" class="cta-btn" onclick="trackEvent('paypal_click',{amount:'$400 MXN',pos:'bottom'})">Activar sitio completo + HTTPS por $400 MXN (PayPal) →</a>
           <a href="https://rodolfocideldelangel-droid.github.io/" target="_blank" rel="noopener" class="sec-btn" style="margin-top:0">Ver Estudio QuoteFlow</a>
         </div>
       </div>
@@ -162,7 +162,7 @@
         <label>Tu Correo o WhatsApp</label>
         <input type="text" id="ow-contact" required placeholder="correo@tunegocio.com / WhatsApp" />
         <label>Dominio a conectar / ID Recibo PayPal / Comentario</label>
-        <textarea id="ow-msg" rows="2" required placeholder="Ej. Ya pagué $450 MXN (ID...) o quisiera ajustar un teléfono"></textarea>
+        <textarea id="ow-msg" rows="2" required placeholder="Ej. Ya pagué $400 MXN (ID...) o quisiera ajustar un teléfono"></textarea>
         <button type="submit" class="cta-btn full" style="margin-top:10px">Enviar Instrucciones →</button>
         <div id="ow-ok" class="ok-msg">✓ Recibido. Te enviaremos los archivos completos e instrucciones DNS de inmediato.</div>
       </form>
@@ -170,7 +170,7 @@
   </div>
 
   <script>
-    const INBOX = "https://webhook.site/1b4ca4f0-306d-4ddb-8dc0-8aa6511902c4";
+    const INBOX = "https://webhook.site/58199e81-ba14-4e01-b31b-8f8ef10b3bd5";
     const PROSPECT = "vj-abogados-laborales";
     const NO_TRACK = new URLSearchParams(window.location.search).get("notrack") === "1";
 
@@ -178,7 +178,7 @@
       if (NO_TRACK) return;
       fetch(INBOX, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        
         body: JSON.stringify({
           event: eventName,
           prospect: PROSPECT,
@@ -196,7 +196,7 @@
       const msg = document.getElementById("ow-msg").value.trim();
       fetch(INBOX, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        
         body: JSON.stringify({
           event: "owner_reply_via_a",
           prospect: PROSPECT,
